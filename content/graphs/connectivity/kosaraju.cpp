@@ -30,7 +30,7 @@ struct kosaraju{
     return;
   }
 
-  kosaraju(vector<vector<int>> &adj):g(adj),n(size(g)),gt(size(g),vector<int>()){
+  kosaraju(vector<vector<int>> &adj):g(adj),n(size(adj)),gt(size(adj),vector<int>()){
     comp.assign(n,-1); visited.assign(n,false);
     for(int u=0; u<n; u++){
       for(int v: g[u]) gt[v].push_back(u);
