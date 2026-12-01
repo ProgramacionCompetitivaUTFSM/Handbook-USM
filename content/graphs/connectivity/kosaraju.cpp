@@ -1,69 +1,49 @@
 /*
  *Description:* SCC in $O(V + E)$
- *Status:* Tested, but needs to be re-written, is too large
+ *Status:* Tested on CSES
 */
-template<typename T>
-struct SCC {
-  vector<vector<int>> GT, G, SCC_G, SCC_GT, comp_nodes;
-  vector<T> data, cdata;
-  stack<int> order;
-  vector<int> comp, dp;
-  vector<bool> visited;
-  T (*cfunc)(T, T);
-  int comp_count = 0;
-  void topsort(int u) {
-    visited[u] = true;
-    for (int v : G[u])
-      if (!visited[v])
-        topsort(v);
-      order.push(u);
+struct kosaraju{
+
+  int n,k;
+  vector<int> topsort, comp, visited;
+  vector<vector<int>> g, gt, cond;
+
+  void dfs_topsort(int u){
+    if(visited[u]==1) return;
+    visited[u] = 1;
+    for(int v: g[u]) dfs_topsort(v);
+    topsort.push_back(u);
   }
-  void build_component(int u) {
-    visited[u] = true;
-    for (int v : GT[u])
-      if (!visited[v])
-        build_component(v);
-    comp[u] = comp_count;
-    comp_nodes[comp_count].push_back(u);
-  } 
-  void compress_graph() {
-    for (int u = 0; u < G.size(); u++)
-      cdata[comp[u]] = cfunc(cdata[comp[u]], data[u]); 
-      for (int u = 0; u < G.size(); u++)
-        for (int v : G[u])
-          if (comp[u] != comp[v]) {
-            SCC_G[comp[u]].push_back(comp[v]);
-            SCC_GT[comp[v]].push_back(comp[u]);                    
-          }         
+
+  void dfs_comp(int u, int c){
+    if(visited[u]==1) return;
+    visited[u] = 1; comp[u] = c;
+    for(int v: gt[u]) dfs_comp(v,c);
   }
-  T process(int cmp, T (*func)(T a, T b), T (*merge)(T a, T b)) {
-    if (dp[cmp]) return dp[cmp];
-    dp[cmp] = cdata[cmp];
-    for (int u : SCC_G[cmp])
-      dp[cmp] = merge(dp[cmp], func(process(u, func, merge), cdata[cmp]));
-    return dp[cmp];
-  } 
-  SCC(vector<vector<int>> &G, vector<T> &data, T (*cfunc)(T a, T b), T comp_identity, T dp_identity): cfunc(cfunc), G(G), data(data) {
-    GT.resize(G.size()); comp_nodes.resize(G.size());
-    visited.assign(G.size(), 0);
-    cdata.assign(G.size(), comp_identity);
-    comp.assign(G.size(), 0);
-    SCC_G.resize(G.size()); SCC_GT.resize(G.size());
-    dp.assign(G.size(), dp_identity);
-    for (int u = 0; u < G.size(); u++)
-    for (int v : G[u])
-      GT[v].push_back(u);
-      for (int u = 0; u < G.size(); u++)
-        if (!visited[u])
-          topsort(u);        
-    visited.assign(G.size(), 0);
-    while (!order.empty()) {
-      int u = order.top();
-      order.pop();
-      if (visited[u]) continue; 
-      build_component(u);
-      comp_count++;
-    }
-    compress_graph();
+
+  void condense(){
+    cond.resize(k);
+    for(int u=0; u<n; u++) for(int v : g[u])
+      if(comp[u] != comp[v]) cond[comp[u]].push_back(comp[v]);
+    return;
   }
+
+  kosaraju(int N) : g(N), n(N) ,gt(N) {}
+
+  void add_edge(int u, int v){
+    g[u].push_back(v); gt[v].push_back(u);
+  }
+
+  int scc(){
+    comp.assign(n,-1); visited.assign(n,0);
+    for(int u=0; u<n; u++) dfs_topsort(u);
+    visited.assign(n,0); k=0;
+    for(int u=n-1; u>=0; u--)
+      if(visited[topsort[u]]==0){
+        dfs_comp(topsort[u],k);
+        k++;
+      }
+    return k;
+  }
+
 };
