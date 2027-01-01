@@ -4,8 +4,6 @@
 # a file listed here starts to compile, so this list can only shrink.
 known_failures:
   data-structures/range-queries/extended-segment-tree.cpp: the example at the end of the file uses an undeclared vector `a`
-  data-structures/range-queries/fenwick-tree-with-walk.cpp: does not inherit the constructors of fenwick_tree, so `fenwick_tree_with_walk ft(n)` does not compile
-  data-structures/range-queries/segment-tree-with-walk.cpp: does not inherit the constructors of segment_tree, so `segment_tree_with_walk<T, f> st(a)` does not compile
   data-structures/sequences/wavelet-tree.cpp: kth_largest calls kth with 3 arguments, but kth takes 5
   dynamic-programming/optimization/li-chao-segment.cpp: redefines `inf`, which the template already defines
   geometry/algorithms/halfplane-intersection.cpp: redefines `inf` with another type

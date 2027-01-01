@@ -4,6 +4,7 @@
  *Status:* Partially tested
 */
 template<class T, T m_(T, T)> struct segment_tree_with_walk : segment_tree<T,m_> {
+  using segment_tree<T,m_>::segment_tree;
   int walk(int l, T k) {
     vector<int> L, R;
     int r = this->n - 1;
