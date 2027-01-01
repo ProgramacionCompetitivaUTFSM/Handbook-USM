@@ -25,7 +25,6 @@ known_failures:
   maths/polynomials/fwht.cpp: redefines `mod` with another type
   maths/polynomials/lagrange-point.cpp: calls binpow with 2 arguments, but binpow takes 3
   maths/polynomials/sieveking-kung.cpp: redefines `mod` with another type and calls bin_pow, which no file defines
-  strings/pattern-matching/aho-corasick.cpp: uses the macros and aliases rep, sz and vi, which the template does not define
 
 # g++ checks a template body only when something uses it, so every file with
 # a template needs an entry here. Other files can have one too.
