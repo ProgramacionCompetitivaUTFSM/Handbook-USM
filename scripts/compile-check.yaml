@@ -1,0 +1,288 @@
+# Configuration for scripts/check-compile.py. Paths are relative to content/.
+
+# Files that do not compile today, each with the reason. The check fails when
+# a file listed here starts to compile, so this list can only shrink.
+known_failures:
+  data-structures/range-queries/extended-segment-tree.cpp: the example at the end of the file uses an undeclared vector `a`
+  data-structures/range-queries/fenwick-tree-with-walk.cpp: does not inherit the constructors of fenwick_tree, so `fenwick_tree_with_walk ft(n)` does not compile
+  data-structures/range-queries/query-tree.cpp: uses UnionFindRB, but the class is named union_find_rb
+  data-structures/range-queries/segment-tree-with-walk.cpp: does not inherit the constructors of segment_tree, so `segment_tree_with_walk<T, f> st(a)` does not compile
+  data-structures/sequences/wavelet-tree.cpp: kth_largest calls kth with 3 arguments, but kth takes 5
+  dynamic-programming/optimization/li-chao-segment.cpp: redefines `inf`, which the template already defines
+  geometry/algorithms/halfplane-intersection.cpp: redefines `inf` with another type, and halfplane.cpp needs `eps` before this file defines it
+  geometry/algorithms/hull-diameter.cpp: compares point2d values with operator<, which point2d does not have
+  geometry/algorithms/minimum-enclosing-circle.cpp: calls a global `sign` function that no file defines
+  geometry/algorithms/minimum-enclosing-sphere.cpp: uses `pos` outside the loop that declares it
+  geometry/primitives/circle.cpp: calls a global `sign` function that no file defines
+  geometry/primitives/halfplane.cpp: uses `eps`, which only halfplane-intersection.cpp defines, and after this file
+  graphs/connectivity/bfs.cpp: a code fragment that uses undeclared globals (visited, distance, q, adj)
+  graphs/connectivity/dfs.cpp: uses undeclared globals (visited, adj)
+  graphs/flow-matching/flow-with-demands.cpp: redefines `inf`, which the template already defines
+  graphs/flow-matching/gomory-hu.cpp: uses Dinic without its template argument
+  graphs/misc/3-cycle.cpp: compares the vector `val` with an integer
+  graphs/mst/kruskal.cpp: uses undeclared globals (G, tree)
+  graphs/shortest-paths/floyd-warshall.cpp: a code fragment that uses undeclared globals (n, adj, distance, INF)
+  maths/numerical/berlekamp-massey.cpp: redefines `mod`, which the template already defines
+  maths/numerical/linear-recurrence.cpp: redefines `mod`, which the template already defines
+  maths/polynomials/fast-ntt.cpp: calls bin_pow, which no file defines
+  maths/polynomials/fwht.cpp: redefines `mod` with another type
+  maths/polynomials/lagrange-point.cpp: calls binpow with 2 arguments, but binpow takes 3
+  maths/polynomials/sieveking-kung.cpp: redefines `mod` with another type and calls bin_pow, which no file defines
+  strings/pattern-matching/aho-corasick.cpp: uses the macros and aliases rep, sz and vi, which the template does not define
+
+# g++ checks a template body only when something uses it, so every file with
+# a template needs an entry here. Other files can have one too.
+#   uses: extra files to include after the file, only for this instantiation.
+#   code: C++ appended to the translation unit. Prefix helper names with cc_.
+instantiations:
+  combinatorial/simulated-annealing.cpp:
+    code: |
+      struct cc_repr { void init() {} double eval() { return 0; } void get_neighbor() {} void rollback() {} };
+      template struct simulated_annealing<double, cc_repr>;
+  combinatorial/weighted-matroid-intersection.cpp:
+    code: |
+      struct cc_elem { int weight; };
+      struct cc_oracle { void add(cc_elem) {} bool independed_with(cc_elem) { return true; } };
+      void cc_use() {
+        vector<cc_elem> ground;
+        weighted_matroid_intersection<int, cc_elem, cc_oracle, cc_oracle>(ground, cc_oracle(), cc_oracle());
+      }
+  data-structures/balanced-trees/ordered-set.cpp:
+    code: |
+      void cc_use() { oset<int> s; s.insert(1); s.find_by_order(0); s.order_of_key(1); }
+  data-structures/range-queries/disjoint-sparse-table.cpp:
+    code: |
+      ll cc_min(ll a, ll b);
+      template struct disjoint_sparse_table<ll, cc_min>;
+  data-structures/range-queries/dynamic-segment-tree.cpp:
+    code: |
+      ll cc_merge(ll a, ll b);
+      ll cc_init(ll l, ll r);
+      template struct dynamic_segment_tree<ll, ll, cc_merge, cc_init>;
+  data-structures/range-queries/extended-segment-tree.cpp:
+    code: ""  # the file ends with its own example
+  data-structures/range-queries/fenwick-tree-with-walk.cpp:
+    code: |
+      void cc_use() { fenwick_tree_with_walk ft(8); ft.walk(1); }
+  data-structures/range-queries/iterative-segment-tree-lazy.cpp:
+    code: |
+      template struct segment_tree_lazy<ll, lz, merge, applyUpd, pushUpd>;
+  data-structures/range-queries/kd-tree.cpp:
+    code: |
+      template struct pt<ll, 2>;
+      template struct kd_tree<pt<ll, 2>, ll, 2>;
+  data-structures/range-queries/merge-sort-tree.cpp:
+    code: |
+      template struct merge_sort_tree<int>;
+  data-structures/range-queries/mo.cpp:
+    code: |
+      struct cc_ds { void add(int) {} void remove(int) {} ll answer(query) { return 0; } };
+      void cc_use() { vector<int> v; vector<query> q; mo_algorithm<int, ll, cc_ds> mo(v, q); }
+  data-structures/range-queries/mo-rollback.cpp:
+    code: |
+      struct cc_ds { void add(int) {} ll answer(query) { return 0; } ll snapshot() { return 0; } void rollback(ll) {} };
+      void cc_use() { vector<int> v; vector<query> q; rollback_mo_algorithm<int, ll, cc_ds> mo(v, q); }
+  data-structures/range-queries/mo-update.cpp:
+    code: |
+      struct cc_ds {
+        int t = 0;
+        void init(vector<int>&, vector<pair<int, int>>&) {}
+        void update(int, int) {} void rollback(int, int) {}
+        void add(int) {} void remove(int) {}
+        ll answer(query) { return 0; }
+      };
+      template struct mo_update<int, ll, cc_ds>;
+  data-structures/range-queries/pbs.cpp:
+    code: |
+      struct cc_ds { ll snapshot() { return 0; } void apply(ll) {} bool check(query) { return true; } void rollback(ll) {} };
+      void cc_use() { vector<query> q; PBS<ll, cc_ds> pbs(0, 1, q); }
+  data-structures/range-queries/persistent-segment-tree.cpp:
+    code: |
+      ll cc_sum(ll a, ll b);
+      template struct persistent_segment_tree<ll, cc_sum>;
+  data-structures/range-queries/range-query-constant.cpp:
+    code: |
+      int cc_min(int a, int b);
+      template struct range_query<int, cc_min>;
+  data-structures/range-queries/segment-tree-2d.cpp:
+    code: |
+      ll cc_sum(ll a, ll b);
+      template struct segment_tree2d<ll, cc_sum>;
+  data-structures/range-queries/segment-tree.cpp:
+    code: |
+      ll cc_sum(ll a, ll b);
+      template struct segment_tree<ll, cc_sum>;
+  data-structures/range-queries/segment-tree-lazy.cpp:
+    code: |
+      ll cc_sum(ll a, ll b);
+      void cc_push(ll& parent, ll& child, int, int, int, int);
+      void cc_apply(ll& upd, ll& ans, int, int);
+      template struct segment_tree_lazy<ll, ll, cc_sum, cc_push, cc_apply>;
+  data-structures/range-queries/segment-tree-with-walk.cpp:
+    code: |
+      ll cc_max(ll a, ll b);
+      template struct segment_tree_with_walk<ll, cc_max>;
+      void cc_use() { vector<ll> a; segment_tree_with_walk<ll, cc_max> st(a); }
+  data-structures/range-queries/sparse-table.cpp:
+    code: |
+      ll cc_min(ll a, ll b);
+      template struct sparse_table<ll, cc_min>;
+  data-structures/range-queries/sqrt-decomposition.cpp:
+    code: |
+      ll cc_sum(ll a, ll b);
+      template struct sqrt_decomp<ll, cc_sum>;
+  data-structures/sequences/min-deque.cpp:
+    code: |
+      template struct min_deque<int>;
+  data-structures/sequences/min-queue.cpp:
+    code: |
+      template struct min_queue<int>;
+  data-structures/sequences/min-stack.cpp:
+    code: |
+      template struct min_stack<int>;
+  data-structures/sequences/wavelet-tree.cpp:
+    code: |
+      template struct wavelet_tree<int, 20>;
+  dynamic-programming/classic/lis.cpp:
+    code: |
+      void cc_use() { vector<int> s; LIS(s); }
+  geometry/algorithms/convex-hull-3d.cpp:
+    code: |
+      template struct convex_hull_3d<ll>;
+  geometry/algorithms/convex-hull.cpp:
+    code: |
+      void cc_use() { vector<point2d<ll>> p; convex_hull(p); }
+  geometry/algorithms/delaunay.cpp:
+    code: |
+      template struct delaunay<ll>;
+  geometry/algorithms/delaunay-graph.cpp:
+    code: |
+      template struct delaunay_graph<ll>;
+  geometry/algorithms/hull-diameter.cpp:
+    code: |
+      void cc_use() { vector<point2d<ll>> p; hull_diameter(p); }
+  geometry/algorithms/in-convex.cpp:
+    code: |
+      void cc_use() { vector<point2d<ll>> p; in_convex(p, point2d<ll>(0, 0)); }
+  geometry/algorithms/minimum-enclosing-sphere.cpp:
+    code: |
+      void cc_use() { vector<point3d<ld>> p; minimum_enclosing_sphere(p); }
+  geometry/algorithms/minkowski.cpp:
+    code: |
+      void cc_use() { vector<point2d<ll>> p, q; minkowski(p, q); }
+  geometry/algorithms/nearest-2-points.cpp:
+    code: |
+      void cc_use() { vector<point2d<ll>> p; nearest_points(p); }
+  geometry/algorithms/order-by-angle.cpp:
+    code: |
+      void cc_use() { vector<point2d<ll>> p; order_by_angle(p); }
+  geometry/algorithms/order-by-slope.cpp:
+    code: |
+      void cc_use() { vector<point2d<ll>> p; order_by_slope(p); }
+  geometry/algorithms/point-inside-polygon.cpp:
+    code: |
+      void cc_use() { vector<point2d<ll>> p; point_inside_polygon(p, point2d<ll>(0, 0)); }
+  geometry/algorithms/polygon-area.cpp:
+    code: |
+      void cc_use() { vector<point2d<ll>> p; polygon_area(p); }
+  geometry/primitives/circle.cpp:
+    code: |
+      template struct circle<ld>;
+  geometry/primitives/line-distance.cpp:
+    code: |
+      void cc_use() { point2d<ll> p(0, 0); line_dist(p, p, p); }
+  geometry/primitives/point-2d.cpp:
+    code: |
+      template struct point2d<ll>;
+      template struct point2d<ld>;
+      void cc_use() { point2d<ll> p(0, 0); p = 2LL * p; }
+  geometry/primitives/point-3d.cpp:
+    code: |
+      template struct point3d<ll>;
+      template struct point3d<ld>;
+      void cc_use() { point3d<ll> p; p = 2LL * p; }
+  geometry/primitives/segment.cpp:
+    code: |
+      template struct segment<ll>;
+  geometry/primitives/sphere.cpp:
+    code: |
+      template struct sphere<ld>;
+  graphs/flow-matching/dinic.cpp:
+    code: |
+      template struct Dinic<ll>;
+  graphs/flow-matching/flow-with-demands.cpp:
+    uses: [graphs/flow-matching/dinic.cpp]
+    code: |
+      template struct max_flow_edge_demands<Dinic<ll>>;
+  graphs/flow-matching/hlpp.cpp:
+    code: |
+      template struct hlpp<ll>;
+  graphs/flow-matching/min-cost-flow.cpp:
+    code: |
+      template struct min_cost_flow<ll, ll>;
+  graphs/flow-matching/min-cut.cpp:
+    uses: [graphs/flow-matching/dinic.cpp]
+    code: |
+      void cc_use() { Dinic<ll> d(2); min_cut(0, d.G); }
+  graphs/flow-matching/push-relabel.cpp:
+    code: |
+      template struct push_relabel<ll>;
+  graphs/misc/chu-liu.cpp:
+    code: |
+      template struct chu_liu<ll>;
+  graphs/misc/fast-chu-liu.cpp:
+    code: |
+      template struct fast_chu_liu<ll>;
+  graphs/misc/tortoise-hare.cpp:
+    code: |
+      int cc_next(int x);
+      void cc_use() { tortoise_hare<int, cc_next>(0); }
+  graphs/trees/associative-hld.cpp:
+    code: |
+      ll cc_sum(ll a, ll b);
+      struct cc_ds {
+        cc_ds() {} cc_ds(vector<ll>&) {}
+        void update(int, int, ll) {} void update(int, ll) {}
+        ll query(int, int) { return 0; }
+      };
+      template struct associative_heavy_light<cc_ds, ll, cc_sum, 0>;
+  graphs/trees/hld.cpp:
+    code: |
+      ll cc_sum(ll a, ll b);
+      struct cc_ds {
+        cc_ds() {} cc_ds(vector<ll>&) {}
+        void update(int, int, ll) {} void update(int, ll) {}
+        ll query(int, int) { return 0; }
+      };
+      template struct heavy_light<cc_ds, ll, cc_sum, 0>;
+  maths/combinatorics/fraction.cpp:
+    code: |
+      template struct Fraction<ll>;
+  maths/linear-algebra/matrix.cpp:
+    code: |
+      void cc_use() { vector<vector<ll>> a; multWithoutMOD(a, a); mult(a, a, 7LL); }
+  maths/linear-algebra/simplex.cpp:
+    code: |
+      template struct lp_solver<double>;
+  maths/numerical/integrate.cpp:
+    code: |
+      void cc_use() { integrate(0.0L, 1.0L, [](ld x) { return x; }); }
+  maths/polynomials/fast-ntt.cpp:
+    code: |
+      template struct fast_ntt<998244353, 3>;
+  maths/polynomials/ntt.cpp:
+    code: |
+      template struct NTT<998244353, 3>;
+  strings/advanced/manacher.cpp:
+    code: |
+      template struct manacher<string>;
+  strings/pattern-matching/kmp.cpp:
+    code: |
+      template struct KMP<string>;
+      void cc_use() { string s; prefix(s); }
+  strings/pattern-matching/k-rolling-hashing.cpp:
+    code: |
+      template struct rolling_hashing<string>;
+  strings/pattern-matching/rolling-hashing.cpp:
+    code: |
+      template struct rolling_hashing<string>;
