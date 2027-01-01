@@ -12,8 +12,8 @@ struct query_tree{
   vector<vector<query>> tree;
   int size;
   // rollback structure
-  UnionFindRB uf;
-  query_tree(int _size,int n) : size(_size) {uf = UnionFindRB(n); tree.resize(4*_size + 4);}
+  union_find_rb uf;
+  query_tree(int _size,int n) : size(_size) {uf = union_find_rb(n); tree.resize(4*_size + 4);}
   void addTree(int v,int l,int r,int ul,int ur, query& q){
     if(ul > ur) return;
     if(l == ul && ur == r){tree[v].push_back(q); return; }

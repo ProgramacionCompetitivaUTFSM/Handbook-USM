@@ -5,7 +5,6 @@
 known_failures:
   data-structures/range-queries/extended-segment-tree.cpp: the example at the end of the file uses an undeclared vector `a`
   data-structures/range-queries/fenwick-tree-with-walk.cpp: does not inherit the constructors of fenwick_tree, so `fenwick_tree_with_walk ft(n)` does not compile
-  data-structures/range-queries/query-tree.cpp: uses UnionFindRB, but the class is named union_find_rb
   data-structures/range-queries/segment-tree-with-walk.cpp: does not inherit the constructors of segment_tree, so `segment_tree_with_walk<T, f> st(a)` does not compile
   data-structures/sequences/wavelet-tree.cpp: kth_largest calls kth with 3 arguments, but kth takes 5
   dynamic-programming/optimization/li-chao-segment.cpp: redefines `inf`, which the template already defines
@@ -26,7 +25,6 @@ known_failures:
   maths/polynomials/fwht.cpp: redefines `mod` with another type
   maths/polynomials/lagrange-point.cpp: calls binpow with 2 arguments, but binpow takes 3
   maths/polynomials/sieveking-kung.cpp: redefines `mod` with another type and calls bin_pow, which no file defines
-  strings/pattern-matching/aho-corasick.cpp: uses the macros and aliases rep, sz and vi, which the template does not define
 
 # g++ checks a template body only when something uses it, so every file with
 # a template needs an entry here. Other files can have one too.
