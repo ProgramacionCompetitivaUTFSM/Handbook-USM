@@ -1,6 +1,6 @@
 /*
  *Author:* Abner Vidal
- *Description:* Minimun cost flow with complexity  $O (F(|E||V|log(|E|)))$
+ *Description:* Minimum cost flow with complexity  $O (F(|E||V|log(|E|)))$
  *Status:* Tested on CSES
 */
 template<class T1, class T2>

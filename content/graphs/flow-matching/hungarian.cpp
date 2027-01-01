@@ -1,5 +1,5 @@
 /*
- *Description:* Solves assignament problem in $O(n^3)$. If the matrix is rectangular in $O(n^2 m)$, where $n <= m$
+ *Description:* Solves assignment problem in $O(n^3)$. If the matrix is rectangular in $O(n^2 m)$, where $n <= m$
  *Status:* Tested
 */
 void Hungarian(vector<vector<ll>> &A, vector<pair<int, int>> &result, ll &C, const ll INF = 1e15) {
