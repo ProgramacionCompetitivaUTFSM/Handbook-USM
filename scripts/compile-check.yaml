@@ -13,9 +13,8 @@ known_failures:
   graphs/shortest-paths/floyd-warshall.cpp: a code fragment that uses undeclared globals (n, adj, distance, INF)
   maths/numerical/berlekamp-massey.cpp: redefines `mod`, which the template already defines
   maths/numerical/linear-recurrence.cpp: redefines `mod`, which the template already defines
-  maths/polynomials/fast-ntt.cpp: calls bin_pow, which no file defines
   maths/polynomials/fwht.cpp: redefines `mod` with another type
-  maths/polynomials/sieveking-kung.cpp: redefines `mod` with another type and calls bin_pow, which no file defines
+  maths/polynomials/sieveking-kung.cpp: redefines `mod` with another type
 
 # g++ checks a template body only when something uses it, so every file with
 # a template needs an entry here. Other files can have one too.
