@@ -29,9 +29,9 @@ struct dynamic_segment_tree {
       return ST[i];
     MAXi mid = ((l + r) >> 1LL);
     if (b <= mid) 
-      return (L[i] != 0 ? query(L[i], l, mid, a, b) : init(l, mid));
+      return (L[i] != 0 ? query(L[i], l, mid, a, b) : init(max(l, a), b));
     else if (a > mid)
-      return (R[i] != 0 ? query(R[i], mid + 1, r, a, b) : init(mid + 1, r));
+      return (R[i] != 0 ? query(R[i], mid + 1, r, a, b) : init(a, min(r, b)));
     if (L[i] == 0) L[i] = addNode(l, mid);
     if (R[i] == 0) R[i] = addNode(mid + 1, r);
     return merge(query(L[i], l, mid, a, b), query(R[i], mid + 1, r, a, b));
