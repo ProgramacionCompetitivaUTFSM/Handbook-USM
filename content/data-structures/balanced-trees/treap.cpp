@@ -55,12 +55,12 @@ struct treap {
     if(T->key == x) { merge(T, T->left, T->right); }
     else if(x < T->key) erase(T->left, x);
     else erase(T->right, x);
-    return update(T);
+    if(T) update(T);
   }
   bool set(node* T, ll k, ll v) {
     if(T == NULL) return false;
     bool found;
-    if(T->key == k) T->value = k, found = true;
+    if(T->key == k) T->value = v, found = true;
     else if(k < T->key) found = set(T->left, k, v);
     else found = set(T->right, k, v);
     if(found) update(T); return found;
