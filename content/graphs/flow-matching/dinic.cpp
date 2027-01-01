@@ -19,7 +19,7 @@ struct Dinic {
     }
     return D[t] != -1;
   }
-  int dfs(int u, T f) {
+  T dfs(int u, T f) {
     if (u == t_) return f;
     for (int &i = W[u]; i < (int)G[u].size(); ++i) {
       Edge &e = G[u][i]; int v = e.to;
