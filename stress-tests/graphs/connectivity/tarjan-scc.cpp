@@ -17,7 +17,7 @@ int main() {
       for (int i = 0; i < n; i++)
         for (int j = 0; j < n; j++)
           if (reach[i][k] && reach[k][j]) reach[i][j] = true;
-    tarjan t(adj);
+    tarjan_scc t(adj);
     int total = 0;
     for (auto &comp : t.scc) total += comp.size();
     CHECK(total == n);

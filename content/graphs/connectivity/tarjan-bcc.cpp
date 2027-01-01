@@ -4,13 +4,13 @@
  *Complexity:* $O(V + E)$
  *Status:* Tested on CSES, Codeforces, UVA
 */
-struct tarjan {
+struct tarjan_bcc {
   struct edge { int u, v, comp, bridge; };
   int n, nbc, T;
   vector<vector<int>> adj;
   vector<edge> e;
   vector<int> disc, low, art, st;
-  tarjan(int n) : n(n), nbc(0), T(0), adj(n), disc(n, -1), low(n), art(n, 0) {}
+  tarjan_bcc(int n) : n(n), nbc(0), T(0), adj(n), disc(n, -1), low(n), art(n, 0) {}
   int add_edge(int u, int v) {
     int i = e.size();
     adj[u].push_back(i);
