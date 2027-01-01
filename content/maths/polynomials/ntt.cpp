@@ -2,7 +2,7 @@
  *Description:* Same utility as FFT but with some magic primes, runs in $O(n log n)$ with better constant
   Posible primes and their roots:
     - 998244353, 3
-    - 9223372036737335297, 3
+  `mod` is an `int` template parameter, so it must be below $2^31$.
  *Requires:* `maths/modular/binary-pow.cpp`
  *Status:* Tested only using 998244353 as mod
 */
@@ -36,7 +36,7 @@ struct NTT {
     vector<ll> c(n); ll d = binpow(n, mod-2, mod);
     for (int i = 0; i < n; i++) c[i] = a[i] * b[i] % mod * d % mod;
     ntt(c, true); c.resize(s);
-    for (int i = 0; i < n; i++) if(c[i] < 0) c[i] += mod;
+    for (int i = 0; i < s; i++) if(c[i] < 0) c[i] += mod;
     return c;
   }
 };
