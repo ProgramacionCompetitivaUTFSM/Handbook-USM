@@ -16,7 +16,7 @@ struct implicit_treap {
   implicit_treap(){root=nullptr;}
   implicit_treap(ll x){root=new node(x);}
   ll sz(node* T) { return T?T->sz:0; }
-  ll sumv(node* T) { return T?T->sumv:0;};
+  ll sumv(node* T) { return T?T->sumv+T->sz*T->lzsum:0;};
   void upd(node* T){
     if (T->l) T->l->par = T;
     if (T->r) T->r->par = T;
@@ -112,7 +112,7 @@ struct implicit_treap {
   }
   void push_back(ll x){auto nn = new node(x); merge(root,root, nn); mp[x] = nn;}
   int order_of(int x) {
-    node* t = mp[x];
+    node* t = mp[x]; root->par = nullptr;
     vector<node*> path;
     for (node* cur = t; cur; cur = cur->par)
       path.push_back(cur);

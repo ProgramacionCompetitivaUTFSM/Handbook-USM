@@ -7,7 +7,7 @@
 using ull = uint64_t;
 const ull mod = 998244353, pr = 3;
 vector<ull> sieveking_kung(vector<ull> a, int n) {
-  vector<ull> ans = {bin_pow(a[0],mod-2,mod)};
+  vector<ull> ans = {binpow(a[0],mod-2,mod)};
   fast_ntt<mod, pr> pol;
   for (int i = 1; i < n; i <<= 1) {
     vector<ull> a_trunc(a.begin(),a.begin()+min((int)a.size(),2*i));

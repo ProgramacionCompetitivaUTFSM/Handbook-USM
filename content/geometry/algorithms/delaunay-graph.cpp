@@ -16,6 +16,14 @@ template <typename T> struct delaunay_graph : delaunay<T> {
       for (int i = 0; i < 3; i++) for (int j = i+1; j < 3; j++) {
         adj[t[i]].push_back(t[j]); adj[t[j]].push_back(t[i]);
       }
+    if (this->tri.empty()) {  // all sites are collinear: link them in order
+      vector<int> ord(this->n); iota(ord.begin(), ord.end(), 0);
+      sort(ord.begin(), ord.end(), [&](int a, int b) {
+        return px[a]<px[b] || (px[a]==px[b] && py[a]<py[b]);
+      });
+      for (int i = 1; i < this->n; i++)
+        adj[ord[i-1]].push_back(ord[i]), adj[ord[i]].push_back(ord[i-1]);
+    }
     for (auto &v : adj) { sort(v.begin(), v.end()); v.erase(unique(v.begin(), v.end()), v.end()); }
   }
   int walk(vector<T> &px, vector<T> &py, T qx, T qy) const {

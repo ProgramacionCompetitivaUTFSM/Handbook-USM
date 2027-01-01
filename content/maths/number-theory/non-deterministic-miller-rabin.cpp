@@ -1,6 +1,6 @@
 /*
-  *Description:* Miller rabin using probabilistic algorithm
-  *Requires:* `maths/modular/binary-pow.cpp`, `maths/modular/mulmod.cpp`
+  *Description:* Miller-Rabin with the first 9 primes as fixed bases. It needs a `binpow` that does not overflow for $n$: the plain one fails above $3 dot 10^9$
+  *Requires:* `maths/modular/binary-pow-mulmod.cpp`
   *Status:* Partially tested
 */
 bool nd_miller_rabin(ll n) {

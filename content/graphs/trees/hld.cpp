@@ -60,7 +60,7 @@ struct heavy_light {
   }
   void update(int a, T x) { ds_down.update(pos_down[a], x); }
   T query(int a, int b) {
-    T ans; bool has = 0;
+    T ans = T(); bool has = 0;
     while (head[a] != head[b]) {
       if (depth[head[a]] < depth[head[b]])
         swap(a, b);

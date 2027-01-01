@@ -1,5 +1,5 @@
 /*
- *Description:* Longest increasing subsequence in $O(n log n)$, allow us to recover the sequence
+ *Description:* Longest non-decreasing subsequence in $O(n log n)$, returns its indices and allow us to recover the sequence. For a strictly increasing subsequence, use `{S[i], 0}` in `lower_bound`
  *Status:* Highly tested
 */
 template <class I> vector<int> LIS(const vector<I> &S) {
@@ -19,7 +19,7 @@ template <class I> vector<int> LIS(const vector<I> &S) {
   while (L--)
     ans[L] = cur, cur = prev[cur];
   /* Recover the sequence
-  for (int i = 0; i+1 < ans.size(); i++)
+  for (int i = 0; i < ans.size(); i++)
     ans[i] = S[ans[i]];
   */
   return ans;

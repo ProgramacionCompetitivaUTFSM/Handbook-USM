@@ -4,6 +4,7 @@
  *Status:* Partially tested
 */
 struct fenwick_tree_with_walk : fenwick_tree {
+  using fenwick_tree::fenwick_tree;
   ll walk(ll k) {
     if (k <= 0 || k > sum(n-1)) return n;
     ll i = -1, s = 1;

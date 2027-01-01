@@ -5,7 +5,7 @@
     - 9223372036737335297, 3
     - 2013265921, 31
   requires binpow(be careful with overflow), and montgomery
- *Requires:* `maths/modular/montgomery.cpp`
+ *Requires:* `maths/modular/montgomery.cpp`, `maths/modular/binary-pow-128-bits.cpp`
  *Status:* Tested on codeforces, every prime above
 */
 using ull = uint64_t;
@@ -56,9 +56,9 @@ struct fast_ntt {
         n <<= 1;
         a.resize(n);
         b.resize(n);
-        ull inv_n = red.transform(bin_pow(n, mod-2, mod));
-        ull root = red.transform(bin_pow(gen, (mod-1)/n, mod));
-        ull inv_root = red.transform(bin_pow(red.reduce(root), mod-2, mod));
+        ull inv_n = red.transform(binpow(n, mod-2, mod));
+        ull root = red.transform(binpow(gen, (mod-1)/n, mod));
+        ull inv_root = red.transform(binpow(red.reduce(root), mod-2, mod));
         auto rev = bit_sort(n);
         ntt(a, rev, red, inv_n, root, inv_root, false);
         ntt(b, rev, red, inv_n, root, inv_root, false);

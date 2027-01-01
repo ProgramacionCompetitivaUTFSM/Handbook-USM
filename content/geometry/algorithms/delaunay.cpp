@@ -100,7 +100,7 @@ template <typename T> struct delaunay {
       do { c->mark=1; face.push_back(c->id); q.push_back(c->r()); c=c->next(); } while (c!=e);
       if ((int)face.size()==3) tri.push_back({face[0],face[1],face[2]});
     };
-    add(e);
+    add(e); tri.clear();  // the first face is the outer one
     while (qi < (int)q.size()) if (!(e=q[qi++])->mark) add(e);
   }
 };

@@ -26,5 +26,7 @@ sphere<T> minimum_enclosing_sphere(vector<point3d<T>> p, int it = 100000) {
     c = c + (p[pos] - c) * ratio;
     ratio *= 0.998;
   }
-  return sphere(c, c.dist(p[pos]));
+  ld r = 0;
+  for (auto &q : p) r = max(r, (ld)c.dist(q));
+  return sphere<T>(c, r);
 }

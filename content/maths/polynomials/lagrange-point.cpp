@@ -7,6 +7,7 @@
 ll lagrange_point(vector<ll> & p, ll x, ll mod){
     int n = p.size();
     if (x < n) return p[x];
+    x %= mod;
     vector<ll> pref(n+1,1), suff(n+1,1);
     for (int i = 1; i <= n; i++) pref[i] = (pref[i-1]*(x-(i-1)))%mod;
     for (int i = n-1; i >= 0; i--) suff[i] = (suff[i+1]*(x-i))%mod;

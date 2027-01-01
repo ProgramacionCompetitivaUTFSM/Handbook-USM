@@ -6,7 +6,7 @@ struct succinct_indexable_dictionary {
   size_t len, blocks;
   vector<unsigned> bit, sum;
   succinct_indexable_dictionary() = default;
-  succinct_indexable_dictionary(size_t len) : len(len), blocks((len + 31)>>5) {
+  succinct_indexable_dictionary(size_t len) : len(len), blocks((len>>5) + 1) {
     bit.assign(blocks, 0U);
     sum.assign(blocks, 0U);
   }

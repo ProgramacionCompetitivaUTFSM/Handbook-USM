@@ -20,10 +20,11 @@ struct segment {
     return sign((((b.P) - P))^((Q - P)))*sign(((b.Q - P)^(Q - P))) < 0 and
            sign(((P - b.Q)^(b.Q - b.P)))*sign(((Q- b.P)^(b.Q - b.P))) < 0;
   }
-  // not tested
   point2d<T> intersection(segment<T> b) {
-    if(this->intersect(b))
-      return (((b.Q-b.P)^(Q-b.P))*P + ((P-b.P)^(b.Q-b.P))*Q)/((P-Q)^(b.Q-b.P));
-    return {INF, INF};
+    if(!this->intersect(b)) return {INF, INF};
+    T d = (P-Q)^(b.Q-b.P);
+    // parallel: any common point
+    if(d == 0) return b.contain(P) ? P : b.contain(Q) ? Q : b.P;
+    return (((b.Q-b.P)^(Q-b.P))*P + ((P-b.P)^(b.Q-b.P))*Q)/d;
   }
 };

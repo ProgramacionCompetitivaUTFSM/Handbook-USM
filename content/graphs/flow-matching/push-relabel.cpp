@@ -1,6 +1,7 @@
 /*
  *Author:* Abner Vidal
  *Description:* Flow algorithm with complexity  $O (|E| dot |V|^2)$
+ *Important:* The capacities of the edges that leave the source must add up to at most the maximum value of `T`
  *Status:* Tested on CSES
 */
 template<class T>

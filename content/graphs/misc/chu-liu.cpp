@@ -1,6 +1,7 @@
 /*
  *Description:* Minimum spanning arborescence (directed MST), Edmonds/Chu-Liu algorithm
  *Complexity:* $O(n m)$, returns -1 if not reachable
+ *Important:* Call `solve` only once for each object
  *Status:* Tested
 */
 template <class T> struct chu_liu {

@@ -68,7 +68,7 @@ template < class DS, class T, T merge(T, T), int IN_EDGES >
       ds_down.update(pos_down[a], x);
     }
     T query(int a, int b) {
-      T ansL, ansR;
+      T ansL = T(), ansR = T();
       bool hasL = 0, hasR = 0;
       while (head[a] != head[b]) {
         if (depth[head[a]] > depth[head[b]]) {
