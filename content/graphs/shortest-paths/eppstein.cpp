@@ -1,6 +1,6 @@
 /*
  *Description:* Solve k-shortest path problem
- *Status:* Tested on josupo.jp and CSES
+ *Status:* Stress-tested, tested on Yosupo and CSES
 */
 struct Eppstein {
   #define x first

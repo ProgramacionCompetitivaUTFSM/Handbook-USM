@@ -1,7 +1,7 @@
 /*
  *Description*: Counting divisors in $O(n ^ (1/3))$
  *Requires:* `maths/number-theory/eratosthenes-sieve.cpp`, `maths/number-theory/miller-rabin.cpp`
- *Status:* Tested on codeforces
+ *Status:* Stress-tested, tested on Codeforces
 */
 const int MX_P = 1e6 + 1;
 eratosthenes_sieve sieve(MX_P);

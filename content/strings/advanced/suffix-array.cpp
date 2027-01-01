@@ -1,6 +1,6 @@
 /*
  *Description:* Suffix array construction with LCP array using radix sort, $O(n log n)$
- *Status:* Tested
+ *Status:* Stress-tested
 */
 using ll = long long;
 struct SA {

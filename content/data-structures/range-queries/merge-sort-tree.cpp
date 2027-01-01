@@ -2,7 +2,7 @@
  *Description:* Iterative merge sort tree. Each node stores sorted elements in its range.
   - Query: Count elements > k in range [i, j]. O(log^2 n) per operation.
   - Build: O(n log n)
- *Status:* Distinct Values Queries (CSES)
+ *Status:* Stress-tested, tested on CSES (Distinct Values Queries)
 */
 template <typename T>
 struct merge_sort_tree {

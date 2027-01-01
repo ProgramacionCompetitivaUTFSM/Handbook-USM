@@ -1,6 +1,7 @@
 /*
  *Description:* Dynamically insert lines of the form y = a*x + b and query for the minimum value at any x in a fixed interval [L, R].
- *Status:* Partially tested
+ *Alternative to:* `dynamic-programming/optimization/li-chao-segment.cpp`, `data-structures/range-queries/line-container.cpp` (all define `Line`)
+ *Status:* Stress-tested
 */
 struct Line{
   ll a,b; // ax + b

@@ -1,8 +1,7 @@
 /*
   *Author:* Marcos Kolodny (MarcosK)
   *Description:* Returns $x$ such that $a^x = b (mod m)$ or $-1$ if inexistent
-  *Requires:* `maths/modular/binary-pow-128-bits.cpp`
-  *Status:* Tested on josupo.jp
+  *Status:* Stress-tested, tested on Yosupo
 */
 ll discrete_log(ll a,ll b,ll m) {
   a%=m, b%=m;
@@ -19,7 +18,8 @@ ll discrete_log(ll a,ll b,ll m) {
   ll s = ceil(sqrtl(m)), base = b;
   for (ll i = 0; i < s; i++)
     w[base] = i, base=(__int128)base*a%m;
-  base=binpow(a,s,m);
+  base=1;
+  for (ll i = 0; i < s; i++) base=(__int128)base*a%m;
   ll key=tmp;
   for(ll i = 1; i < s+2; i++) {
     key=(__int128)base*key%m;

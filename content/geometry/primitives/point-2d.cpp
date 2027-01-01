@@ -1,6 +1,6 @@
 /*
  *Description:* Just a 2D Point
- *Status:* Tested
+ *Status:* Stress-tested
  */
 template <typename T> struct point2d {
   T x, y;

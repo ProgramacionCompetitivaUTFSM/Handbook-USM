@@ -1,6 +1,6 @@
 /*
  *Description:* Calculates shortest paths from $s$ in a graph that might have negative edge weights.
- *Status:* Tested on CSES
+ *Status:* Stress-tested, tested on CSES
 */
 struct BellmanFord {
   struct Edge { int from, to; ll weight; };

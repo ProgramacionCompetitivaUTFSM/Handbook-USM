@@ -1,14 +1,14 @@
 /*
- *Description:* Minimum spanning tree in $O(E log E)$
+ *Description:* Minimum spanning tree in $O(E log E)$. `G[i]` holds the pairs (neighbor, cost) of node $i$. Returns the cost and leaves the chosen edges in `tree`
  *Requires:* `data-structures/union-find/union-find.cpp`
- *Status:* Tested
+ *Status:* Stress-tested
 */
 struct Edge {
   int a; int b; ll w;
   Edge(int a_, int b_, ll w_) : a(a_), b(b_), w(w_) {}
 };
 bool c_edge(Edge &a, Edge &b) { return a.w < b.w; }
-ll Kruskal() {
+ll Kruskal(vector<vector<pair<int, ll>>> &G, vector<Edge> &tree) {
   int n = G.size();
   union_find sets(n);
   vector<Edge> edges;

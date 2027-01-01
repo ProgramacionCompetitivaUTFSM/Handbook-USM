@@ -1,6 +1,6 @@
 /*
- *Description:* Solves assignament problem in $O(n^3)$. If the matrix is rectangular in $O(n^2 m)$, where $n <= m$
- *Status:* Tested
+ *Description:* Solves assignment problem in $O(n^3)$. If the matrix is rectangular in $O(n^2 m)$, where $n <= m$
+ *Status:* Stress-tested
 */
 void Hungarian(vector<vector<ll>> &A, vector<pair<int, int>> &result, ll &C, const ll INF = 1e15) {
   int n = A.size() - 1, m = A[0].size() - 1;

@@ -1,6 +1,6 @@
 /*
   *Description:* Find occurrences of a pattern within given text, runs in $O(n + m)$, where $n$ and $m$ are the lengths of the text and pattern respectively.
-  *Status:* Tested on CSES
+  *Status:* Stress-tested, tested on CSES
 */
 
 // Memory-efficient string matching version

@@ -1,7 +1,7 @@
 /*
- *Description:* Get the minumum element of the deque, runs on $O(1)$ per operation amortized. Can be modified to get the maximum just changing the function
+ *Description:* Get the minimum element of the deque, runs on $O(1)$ per operation amortized. Can be modified to get the maximum just changing the function
  *Requires:* `data-structures/sequences/min-stack.cpp`
- *Status:* Not tested
+ *Status:* Stress-tested
 */
 template<typename T>
 struct min_deque {

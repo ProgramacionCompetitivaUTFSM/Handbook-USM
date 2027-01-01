@@ -1,7 +1,7 @@
 /*
  *Description:* Halfplane
  *Requires:* `geometry/primitives/point-2d.cpp`
- *Status:* Partially tested
+ *Status:* Stress-tested
 */
 const ld eps = 1e-9;
 struct halfplane {

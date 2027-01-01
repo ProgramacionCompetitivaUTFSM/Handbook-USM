@@ -1,6 +1,6 @@
 /*
   *Description:* Binary pow in 128 bits, computes $a^b mod m$ in $O(log b)$
-  *Status:* Highly tested
+  *Status:* Stress-tested, highly tested
 */
 using u64 = uint64_t;
 using u128 = __uint128_t;

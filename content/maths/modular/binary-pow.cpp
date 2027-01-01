@@ -1,6 +1,6 @@
 /*
   *Description:* Exponentiation by squares, computes $a^b mod m$ in $O(log b)$
-  *Status:* Highly tested
+  *Status:* Stress-tested, highly tested
 */
 ll binpow(ll a, ll b, ll m) {
   a %= m;

@@ -1,7 +1,7 @@
 /*
  *Author:* Antti Laaksonen
  *Description:* Computes shortest path in $O(E log (V) )$, does not allow negative weights
- *Status:* Tested on CSES
+ *Status:* Stress-tested, tested on CSES
 */
 struct dijkstra {
   const ll INF = 1e18; vector<ll> distance;

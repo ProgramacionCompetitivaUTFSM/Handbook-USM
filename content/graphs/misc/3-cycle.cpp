@@ -1,7 +1,7 @@
 /*
  *Description:* Given a simple undirected graph with n nodes and m edges with no self loops or multiple edges find the number of 3 length cycles.
   Two cycles are different if their edge collections are different. Runs on $O(m sqrt(m))$ where $m$ is the number of edges.
- *Status:* Not tested
+ *Status:* Stress-tested
 */
 ll count_cycle_3(const vector<vector<ll>>& g) {
   ll n = g.size(), w = 0;

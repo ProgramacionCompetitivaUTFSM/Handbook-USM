@@ -1,7 +1,7 @@
 /*
- *Description:* Get the minumum element of the queue, runs on $O(1)$ per operation amortized. Can be modified to get the maximum just changing the function
+ *Description:* Get the minimum element of the queue, runs on $O(1)$ per operation amortized. Can be modified to get the maximum just changing the function
  *Requires:* `data-structures/sequences/min-stack.cpp`
- *Status:* Tested on Maximum Subarray Sum II CSES
+ *Status:* Stress-tested, tested on CSES (Maximum Subarray Sum II)
 */
 template <typename T>
 struct min_queue {

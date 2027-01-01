@@ -1,6 +1,6 @@
 /*
  *Description:* Egg drop: min attempts for $h$ floors and $k$ eggs. $O(k h log h)$.
- *Status:* Tested
+ *Status:* Stress-tested
 */
 const ll INF = 1e18;
 

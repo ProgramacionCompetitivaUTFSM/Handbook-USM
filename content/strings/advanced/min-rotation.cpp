@@ -1,6 +1,7 @@
 /*
  *Description:* Finds the lexicographically smallest rotation of a string, runs on $O(n)$
- *Status:* Tested on CSES
+ *Source:* KACTL `strings/MinRotation.h` (Unlicense)
+ *Status:* Stress-tested, tested on CSES
 */
 string minRotation(string &s) {
   int a = 0, N = s.size();

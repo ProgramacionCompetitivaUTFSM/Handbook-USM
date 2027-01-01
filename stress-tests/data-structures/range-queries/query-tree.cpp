@@ -14,7 +14,7 @@ int main() {
       int u = rnd(0, n - 1), v = rnd(0, n - 1);
       int l = rnd(0, times - 1), r = rnd(l, times - 1);
       edges.push_back({u, v, l, r});
-      qt.add(query(u, v), l, r);
+      qt.add(edge_query(u, v), l, r);
     }
     vector<int> ans = qt.getAns();
     for (int t = 0; t < times; t++) {

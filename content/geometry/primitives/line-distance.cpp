@@ -1,7 +1,8 @@
 /*
  *Description:* Signed distance from point $p$ to line through $a$, $b$. Positive on left side seen from $a$ to $b$. Uses point2d.
  *Requires:* `geometry/primitives/point-2d.cpp`
- *Status:* KACTL based, not self tested
+ *Source:* KACTL `geometry/lineDistance.h` (CC0)
+ *Status:* Stress-tested
 */
 template<class T>
 ld line_dist(point2d<T> a, point2d<T> b, point2d<T> p) {

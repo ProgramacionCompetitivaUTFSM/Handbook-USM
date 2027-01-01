@@ -1,6 +1,6 @@
 /*
- *Description:* 2D circle, constructors: empty, (center, radius), (a, b, c)
- * circumcircle Status:* Tested
+ *Description:* 2D circle, constructors: empty, (center, radius), (a, b, c) circumcircle
+ *Status:* Stress-tested
  *Requires:* `geometry/primitives/point-2d.cpp`
  */
 template <typename T> int sign(T x, T eps = 1e-9) { return x > eps ? 1 : x < -eps ? -1 : 0; }

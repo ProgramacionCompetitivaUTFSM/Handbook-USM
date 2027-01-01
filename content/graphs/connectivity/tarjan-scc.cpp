@@ -1,9 +1,9 @@
 /*
  *Description:* Finds SCC on a graph
  *Complexity:* $O(V+E)$
- *Status:* Tested on CSES
+ *Status:* Stress-tested, tested on CSES
 */
-struct tarjan {
+struct tarjan_scc {
   int n,timer;
   vector<bool> vis,ist;
   vector<int> tin,low,st,cmp;
@@ -28,7 +28,7 @@ struct tarjan {
       } while (cur != u);
     }
   }
-  tarjan(vector<vector<int>> & adj){
+  tarjan_scc(vector<vector<int>> & adj){
     n = adj.size(); tin.resize(n); timer = 0; cmp.resize(n);
     low.resize(n); vis.resize(n,0); ist.resize(n,0); 
     for (int i = 0; i < n; i++) if (!vis[i]) dfs(i,adj);

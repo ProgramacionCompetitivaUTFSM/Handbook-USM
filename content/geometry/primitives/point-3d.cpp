@@ -1,6 +1,6 @@
 /*
  *Description:* 3D Point with full support
- *Status:* Tested
+ *Status:* Stress-tested
  */
 template <typename T> struct point3d {
   T x, y, z;

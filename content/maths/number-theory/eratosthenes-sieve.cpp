@@ -1,6 +1,6 @@
 /*
   *Description:* Get all prime numbers up to $n$, runs on $O(n log(log (n)) ) $
-  *Status:* Highly tested
+  *Status:* Stress-tested, highly tested
 */
 struct eratosthenes_sieve {
   vector<ll> primes;

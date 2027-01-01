@@ -1,9 +1,9 @@
 /*
- *Description:* $k$-th term of $n$-order linear recurrence $S[i] = sum_j S[i-j-1] "tr"[j]$, given $S[0..n-1]$ and $"tr"[0..n-1]$. Faster than matrix exponentiation. $O(n^2 log k)$.
+ *Description:* $k$-th term of $n$-order linear recurrence $S[i] = sum_j S[i-j-1] "tr"[j]$, given $S[0..n-1]$ and $"tr"[0..n-1]$. Faster than matrix exponentiation. $O(n^2 log k)$. Uses `mod` from the template.
  *Usage:* `linearRec({0,1}, {1,1}, k)` returns $k$-th Fibonacci
- *Status:* KACTL based, not self tested
+ *Source:* KACTL `numerical/LinearRecurrence.h` (CC0)
+ *Status:* Stress-tested
 */
-const ll mod = 998244353;
 using Poly = vector<ll>;
 ll linearRec(Poly S, Poly tr, ll k) {
   int n = tr.size();

@@ -4,7 +4,7 @@
  Returns a sorted vector of all primes $<= N$.
  Uses a segmented sieve with wheel factorization (mod 30).
  *Time:* ~0.5s for $N = 10^9$.
- *Status:* Tested on Yosupo (enumerate\_primes)
+ *Status:* Stress-tested, tested on Yosupo (enumerate\_primes)
 */
 vector<int> sieve(int N, int Q = 17, int L = 1 << 15) {
   static const int rs[] = {1, 7, 11, 13, 17, 19, 23, 29};

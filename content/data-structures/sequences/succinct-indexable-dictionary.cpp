@@ -1,6 +1,6 @@
 /*
  *Description:* Space-efficient bit vector with rank support
- *Status:* Tested
+ *Status:* Stress-tested
  */
 struct succinct_indexable_dictionary {
   size_t len, blocks;

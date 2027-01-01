@@ -50,8 +50,21 @@ order of the PDF.
    ```cpp
    /*
     *Description:* Range minimum queries in $O(1)$ after $O(n log n)$ build.
-    *Status:* Tested on CSES
+    *Status:* Stress-tested, tested on CSES
    */
+   ```
+
+   Write the `*Status:*` line in one of these forms:
+
+   - `Stress-tested` if the file has a test in `stress-tests/`.
+   - `Stress-tested, tested on <judge>` if a judge also accepted it.
+   - `Not tested` otherwise.
+
+   If the code comes from another notebook, add a `*Source:*` line with the
+   file and its license:
+
+   ```cpp
+    *Source:* KACTL `strings/AhoCorasick.h` (CC0)
    ```
 
    A `.py` file uses a `"""` docstring in the same way.
@@ -60,6 +73,14 @@ order of the PDF.
 
    ```cpp
     *Requires:* `data-structures/range-queries/sparse-table.cpp`
+   ```
+
+   If the file defines the same name as another file that does the same
+   job, name that file in an `*Alternative to:*` line, so that nobody copies
+   both:
+
+   ```cpp
+    *Alternative to:* `maths/modular/binary-pow.cpp` (both define `binpow`)
    ```
 
 4. Add the file name to `tracker.yaml` under its category and subcategory.
@@ -103,9 +124,13 @@ list them, and `--only <file>` to check one file.
       template struct Dinic<ll>;
   ```
 
+- `together` lists groups of files that one program can need at the same
+  time. Each group is compiled as one program, so two files that define the
+  same name fail the check.
+
 - `known_failures` lists the files that do not compile yet, each with the
   reason. The check fails if a listed file compiles, so the list can only
-  shrink. Do not add a new file to it. Fix the file instead.
+  shrink. It is empty. Do not add a file to it. Fix the file instead.
 
 ### Stress tests
 

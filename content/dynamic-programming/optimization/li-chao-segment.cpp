@@ -1,9 +1,10 @@
 /*
  *Description:* Dynamically insert lines of the form y = a*x + b and query for the minimum value at any x in a fixed interval [L, R].
- *Status:* Tested on CSES
+ *Alternative to:* `dynamic-programming/optimization/li-chao-tree.cpp`, `data-structures/range-queries/line-container.cpp` (all define `Line`)
+ *Status:* Stress-tested, tested on CSES
 */
 using ll = long long;
-const ll inf = 2e18;
+const ll INF = 2e18;
 struct Line {
   ll m, c;
   ll eval(ll x) { return m * x + c; }
@@ -39,18 +40,18 @@ struct node {
     }
     if (max(l, L) <= min(m, R)) {
       if (left == nullptr)
-        left = new node({0, inf});
+        left = new node({0, INF});
       left->add_segment(nw, l, m, L, R);
     }
     if (max(m + 1, L) <= min(r, R)) {
       if (right == nullptr)
-        right = new node({0, inf});
+        right = new node({0, INF});
       right->add_segment(nw, m + 1, r, L, R);
     }
   }
   ll query_segment(ll x, int l, int r, int L, int R) {
     if (l > r || r < L || l > R)
-      return inf;
+      return INF;
     int m = (l + 1 == r ? l : (l + r) / 2);
     if (l >= L and r <= R) {
       ll ans = line.eval(x);
@@ -62,15 +63,15 @@ struct node {
       }
       return ans;
     }
-    ll ans = inf;
+    ll ans = INF;
     if (max(l, L) <= min(m, R)) {
       if (left == nullptr)
-        left = new node({0, inf});
+        left = new node({0, INF});
       ans = min(ans, left->query_segment(x, l, m, L, R));
     }
     if (max(m + 1, L) <= min(r, R)) {
       if (right == nullptr)
-        right = new node({0, inf});
+        right = new node({0, INF});
       ans = min(ans, right->query_segment(x, m + 1, r, L, R));
     }
     return ans;
@@ -82,7 +83,7 @@ struct LiChaoTree {
   LiChaoTree()
       : L(numeric_limits<int>::min() / 2), R(numeric_limits<int>::max() / 2),
         root(nullptr) {}
-  LiChaoTree(int L, int R) : L(L), R(R) { root = new node({0, inf}); }
+  LiChaoTree(int L, int R) : L(L), R(R) { root = new node({0, INF}); }
   void add_line(Line line) { root->add_segment(line, L, R, L, R); }
   // y = mx + b: x in [l, r]
   void add_segment(Line line, int l, int r) {

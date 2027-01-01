@@ -2,7 +2,7 @@
  *Description:* How many integers point are inside or in the bounds of the polygon
  - Only works for integers points
  *Requires:* `geometry/primitives/point-2d.cpp`
- *Status:* Tested on CSES
+ *Status:* Stress-tested, tested on CSES
 */
 pair<ll, ll> lattice_points(vector<point2d<ll>> &P) {
   P.push_back(P.front());

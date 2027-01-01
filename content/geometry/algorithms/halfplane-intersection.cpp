@@ -1,10 +1,10 @@
 /*
- *Description:* Halfplane intersection
+ *Description:* Halfplane intersection. Returns the vertices of the region. For an empty region it returns no points, or points that span no area
  *Requires:* `geometry/primitives/halfplane.cpp`
- *Status:* Partially tested
+ *Status:* Stress-tested
 */
-const ld inf = 1e18;
 vector<point2d<ld>> hp_intersect(vector<halfplane> &H) {
+  const ld inf = 1e18;
   point2d<ld> box[4] = {{inf, inf}, {-inf, inf}, {-inf, -inf}, {inf, -inf}};
   for (int i = 0; i < 4; i++) {
     halfplane aux(box[i], box[(i + 1) % 4]);

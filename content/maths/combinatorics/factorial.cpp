@@ -1,6 +1,6 @@
 /*
  *Description:* Calculate factorials from $1$ to $n$ and their factorial, runs on $O(n)$
- *Status:* Highly tested
+ *Status:* Stress-tested, highly tested
 */
 struct Factorial {
   vector<ll> f, finv, inv; ll mod;

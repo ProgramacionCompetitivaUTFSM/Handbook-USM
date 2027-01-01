@@ -1,6 +1,7 @@
 /*
  *Description:* Rolling hash with multiple hash functions for collision resistance
- *Status:* Tested
+ *Alternative to:* `strings/pattern-matching/rolling-hashing.cpp` (both define `rolling_hashing`)
+ *Status:* Stress-tested
 */
 template<class T>
 struct rolling_hashing {

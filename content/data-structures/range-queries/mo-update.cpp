@@ -1,6 +1,7 @@
 /*
  *Description:* Allow us to answer queries and updates offline with block decomposition in $O(q dot n^(2/3) )$
- *Status:* Not tested 
+ *Alternative to:* `data-structures/range-queries/mo.cpp` (both define `query`)
+ *Status:* Stress-tested
 */
 struct query {
   int l,r,t,i;

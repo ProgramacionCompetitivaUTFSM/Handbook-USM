@@ -22,7 +22,7 @@ int main() {
   for (int it = 0; it < 500; it++) {
     int n = rnd(1, 10), m = rnd(0, 2 * n);
     vector<pair<int, int>> edges;
-    tarjan t(n);
+    tarjan_bcc t(n);
     for (int i = 0; i < m; i++) {
       int u = rnd(0, n - 1), v = rnd(0, n - 1);
       if (u == v) continue;  // parallel edges are allowed, self-loops are not

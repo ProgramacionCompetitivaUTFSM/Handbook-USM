@@ -80,6 +80,10 @@ def config_problems(content, config):
         for f in config[section]:
             if f not in content.source:
                 problems.append(f"compile-check.yaml: {section} names {f}, which is not in content/")
+    for group in config["together"]:
+        for f in group:
+            if f not in content.source:
+                problems.append(f"compile-check.yaml: together names {f}, which is not in content/")
     for f, entry in config["instantiations"].items():
         for dep in entry.get("uses", []):
             if dep not in content.source:
@@ -102,10 +106,22 @@ def translation_unit(content, config, f, prelude):
     return "\n".join(lines) + "\n" + entry.get("code", "")
 
 
+def group_unit(content, group, prelude):
+    lines = [f'#include "{prelude}"']
+    lines += [f'#include "{os.path.join(content.root, f)}"' for f in content.closure(group)]
+    return "\n".join(lines) + "\n"
+
+
 def compile_one(content, config, f, prelude, workdir):
-    unit = os.path.join(workdir, f.replace("/", "__"))
+    """f is a file of content/, or a list of files that must build in one program."""
+    if isinstance(f, list):
+        name, text = "together__" + "__".join(os.path.basename(g) for g in f), group_unit(content, f, prelude)
+        f = " + ".join(f)
+    else:
+        name, text = f.replace("/", "__"), translation_unit(content, config, f, prelude)
+    unit = os.path.join(workdir, name)
     with open(unit, "w") as out:
-        out.write(translation_unit(content, config, f, prelude))
+        out.write(text)
     result = subprocess.run(
         [os.environ.get("CXX", "g++"), *FLAGS, unit], capture_output=True, text=True
     )
@@ -130,6 +146,7 @@ def main():
     config = {
         "known_failures": config.get("known_failures") or {},
         "instantiations": config.get("instantiations") or {},
+        "together": config.get("together") or [],
     }
 
     problems = config_problems(content, config)
@@ -139,7 +156,7 @@ def main():
 
     template = content.source[TEMPLATE]
     start = template.index("*/") + 2
-    targets = args.only or content.files
+    targets = args.only or content.files + config["together"]
 
     with tempfile.TemporaryDirectory() as workdir:
         prelude = os.path.join(workdir, "template-without-main.h")

@@ -1,7 +1,7 @@
 /*
  *Description:* Using divide and conquer, allow us to know what are the two nearest point between them. Coordinates up to $10^9$ in absolute value
  *Requires:* `geometry/primitives/point-2d.cpp`
- *Status:* Tested on CSES
+ *Status:* Stress-tested, tested on CSES
 */
 #define sq(x) ((x)*(x))
 template <typename T>

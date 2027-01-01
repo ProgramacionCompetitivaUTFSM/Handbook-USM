@@ -1,8 +1,7 @@
 /*
  *Description:* Max flow but with lowerbound of flow for each edge. To check is a feasible solution, all edges of super-sink (N) node should be saturated
- *Status:* Tested
+ *Status:* Stress-tested
 */
-const ll inf = 1e15;
 template<typename MF>
 struct max_flow_edge_demands : MF {
   vector<ll> in, out, dem;

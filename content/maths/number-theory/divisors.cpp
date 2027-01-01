@@ -1,7 +1,7 @@
 /*
   *Author:* Sebastian Torrealba
   *Description:* Get all divisors in $O( sqrt(n) )$, it includes $1$ and $n$
-  *Status:* Highly tested
+  *Status:* Stress-tested, highly tested
 */
 vector<ll> get_divisors(ll n) {
   vector<ll> left, right;

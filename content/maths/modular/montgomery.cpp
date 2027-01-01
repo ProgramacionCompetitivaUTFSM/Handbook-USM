@@ -1,6 +1,6 @@
 /*
  *Description:*  Optimizes multiplication with large modules, useful for fast_ntt.
- *Status:* Tested on codeforces.
+ *Status:* Stress-tested, tested on Codeforces
 */
 using ull = uint64_t;
 struct montgomery {

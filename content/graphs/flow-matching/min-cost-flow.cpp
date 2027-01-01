@@ -1,7 +1,7 @@
 /*
  *Author:* Abner Vidal
- *Description:* Minimun cost flow with complexity  $O (F(|E||V|log(|E|)))$
- *Status:* Tested on CSES
+ *Description:* Minimum cost flow with complexity  $O (F(|E||V|log(|E|)))$
+ *Status:* Stress-tested, tested on CSES
 */
 template<class T1, class T2>
 struct min_cost_flow {

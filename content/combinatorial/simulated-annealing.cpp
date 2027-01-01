@@ -11,7 +11,7 @@
  Tips:
  - Always write your intermediate solution to a file periodically (e.g., every ~1 million iterations) to ensure partial scores if the process is interrupted.
  - To choose a good $t_i$ and $alpha$, start with a high $t_0$ and a low $alpha$, then adjust based on how the temperature and energy function behave.
- *Status:* Tested with sudoku.
+ *Status:* Tested with sudoku, invariants stress-tested
 */
 template<class T, class repr>
 struct simulated_annealing {

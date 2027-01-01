@@ -1,6 +1,6 @@
 /*
   *Description:* Find palindromes centered at $i$ in $O(n)$
-  *Status:* Tested on CSES
+  *Status:* Stress-tested, tested on CSES
 */
 template<class T>
 struct manacher {

@@ -1,7 +1,7 @@
 /*
   *Author:* Javier Oliva
   *Description:* Same complexity of HLD, but with worst constant. This implementation only uses asociativity
-  *Status:* Partially tested
+  *Status:* Stress-tested
 */
 template < class DS, class T, T merge(T, T), int IN_EDGES >
   struct associative_heavy_light {

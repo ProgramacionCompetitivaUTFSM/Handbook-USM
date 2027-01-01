@@ -1,6 +1,6 @@
 /*
   *Description:* Compute the first values for the mobius funcion in $ O(n log(n)) $.
-  *Status:* Tested in codeforces.
+  *Status:* Stress-tested, tested on Codeforces
 */
 vector<int> mobius_sieve(int mxn){
   vector<int> mob(mxn+1);

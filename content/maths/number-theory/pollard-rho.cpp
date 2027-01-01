@@ -1,7 +1,7 @@
 /*
   *Description:* Finds a non-trivial factor of a composite number $n$ using Pollard's Rho algorithm.
   *Requires:* `maths/modular/mulmod.cpp`
-  *Status:* Partially tested
+  *Status:* Stress-tested
 */
 ll pollard_rho(ll n) {
   if((n&1)^1) return 2;

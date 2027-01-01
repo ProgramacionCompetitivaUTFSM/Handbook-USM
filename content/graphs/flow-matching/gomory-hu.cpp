@@ -1,7 +1,8 @@
 /*
  *Description:* Gomory-Hu tree (Gusfield's version). Returns tree edges `[u, v, cap]`. Max flow between any pair = min edge on tree path. Requires Dinic with `leftOfMinCut`: after `max_flow(s,t)`, `D[v] != -1` means $v$ is on source side. $O(V)$ flow computations.
  *Requires:* `graphs/flow-matching/dinic.cpp`
- *Status:* KACTL based, not self tested
+ *Source:* KACTL `graph/GomoryHu.h` (CC0)
+ *Status:* Stress-tested
 */
 // Add to Dinic struct:
 // bool leftOfMinCut(ll v) { return D[v] != -1; }

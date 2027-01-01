@@ -1,6 +1,6 @@
 /*
  *Description:* Range queries, build $O(n)$, query $O(1)$, positions [0, n - 1], merge must return one of its two arguments, for example min or max
- *Status:* Tested on CSES
+ *Status:* Stress-tested, tested on CSES
 */
 template<class T, T merge(T,T)>
 struct range_query {

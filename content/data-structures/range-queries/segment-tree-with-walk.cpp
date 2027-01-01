@@ -1,7 +1,7 @@
 /*
  *Description:*: Extends segment_tree with walk operation. Returns first index i >= l where ST[i] >= k, or -1 if none exists. Walk O(log n).
  *Requires:* `data-structures/range-queries/segment-tree.cpp`
- *Status:* Partially tested
+ *Status:* Stress-tested
 */
 template<class T, T m_(T, T)> struct segment_tree_with_walk : segment_tree<T,m_> {
   using segment_tree<T,m_>::segment_tree;

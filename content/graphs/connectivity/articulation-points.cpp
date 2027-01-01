@@ -1,6 +1,6 @@
 /*
  *Description:* Finds articulation points in a graph using DFS. Runs on $O(V + E)$
- *Status:* Tested on CSES
+ *Status:* Stress-tested, tested on CSES
 */
 struct ArticulationPoints {
   int n, timer;

@@ -1,6 +1,6 @@
 /*
  *Description:* Divide and conquer DP optimization. $O(k n^2)$ to $O(k n log n)$.
- *Status:* Tested
+ *Status:* Stress-tested
 */
 const ll INF = 1e18;
 int n;

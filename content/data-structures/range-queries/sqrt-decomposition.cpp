@@ -1,6 +1,6 @@
 /*
  *Description:* Range queries, build $O(n)$, query and update $O(sqrt(n))$, positions [0, n - 1]
- *Status:* Tested on CF
+ *Status:* Stress-tested, tested on Codeforces
 */
 template <class T, T merge(T,T)>
 struct sqrt_decomp {

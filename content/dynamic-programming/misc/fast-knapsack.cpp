@@ -1,6 +1,7 @@
 /*
  *Description:* Given $N$ non-negative weights $w$ and target $t$, computes max $S lt.eq t$ that is a subset sum. $O(N max(w_i))$.
- *Status:* KACTL based, not self tested
+ *Source:* KACTL `various/FastKnapsack.h` (CC0)
+ *Status:* Stress-tested
 */
 int knapsack(vector<int> w, int t) {
   int a = 0, b = 0, n = w.size(), x;

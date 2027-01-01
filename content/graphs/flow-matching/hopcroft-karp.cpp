@@ -1,7 +1,7 @@
 /*
  *Author:* Abner Vidal
  *Description:* Computes maximal matching in  $O (|E| dot sqrt(|V|))$, faster than Dinic.
- *Status:* Tested on CSES
+ *Status:* Stress-tested, tested on CSES
 */
 struct hopcroft_karp {
   const int INF = 1e9;

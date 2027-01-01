@@ -1,6 +1,6 @@
 /*
  *Description:* Trie (prefix tree) for string storage and prefix queries
- *Status:* Tested
+ *Status:* Stress-tested
 */
 struct trie {
   vector <vector<ll>> tree;

@@ -1,7 +1,7 @@
 /*
  *Description:* Detect if a number is prime or not in $O(log^2(n))$, needs 128 bits binary pow
  *Requires:* `maths/modular/binary-pow-128-bits.cpp`
- *Status:* Highly tested
+ *Status:* Stress-tested, highly tested
 */
 bool miller_rabin(uint64_t n) {
   if (n <= 1) return false;

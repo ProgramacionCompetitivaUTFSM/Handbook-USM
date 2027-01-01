@@ -1,6 +1,6 @@
 /*
  *Description:* SCC in $O(V + E)$
- *Status:* Tested on CSES
+ *Status:* Stress-tested, tested on CSES
 */
 struct kosaraju{
 

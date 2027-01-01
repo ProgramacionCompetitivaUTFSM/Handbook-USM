@@ -1,6 +1,6 @@
 /*
  *Description:* Computes the chromatic number of a graph in $O(2^{n}n)$
- *Status:* Tested
+ *Status:* Stress-tested
 */
 int chromatic(vector<int> & adj){
     int n = adj.size();

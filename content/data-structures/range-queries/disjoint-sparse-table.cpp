@@ -2,7 +2,7 @@
  *Description:* Range queries, precomputed $O(n log n)$, query $O(1)$.
  - Only needs associativity
  - Does not allow updates
- *Status:* Tested on CSES/Codeforces
+ *Status:* Stress-tested, tested on CSES and Codeforces
 */
 template <typename T, T (*m_)(T, T)>
 struct disjoint_sparse_table{

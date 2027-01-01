@@ -1,6 +1,6 @@
 /*
  *Description:* centroid decomposition algorithm
- *Status:* Partially tested
+ *Status:* Stress-tested
 */
 struct centroid_decomp {
     int n;

@@ -1,6 +1,6 @@
 /*
  *Description:* Computes the virtual tree given the nodes in $O(K log V)$, uses binary lifting and works for directed and undirected graphs.
- *Status:* Tested
+ *Status:* Stress-tested
 */
 struct virtual_tree {
   int n,timer,lg;

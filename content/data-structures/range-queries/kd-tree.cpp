@@ -1,6 +1,6 @@
 /*
  *Description:* given an array of $n$ points, it answers the minimum manhattan distance from the query point in $O(3^{d}log(n))$
- *Status:* Tested on CSES
+ *Status:* Stress-tested, tested on CSES
  */
 template<class T, int d>
 struct pt {

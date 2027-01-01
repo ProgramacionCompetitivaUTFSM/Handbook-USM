@@ -4,7 +4,7 @@
  - 1: Inside
  - -1: Out
  *Requires:* `geometry/primitives/segment.cpp`
- *Status:* Tested
+ *Status:* Stress-tested
 */
 template<typename T>
 int point_inside_polygon(vector<point2d<T>> &P, point2d<T> q) {

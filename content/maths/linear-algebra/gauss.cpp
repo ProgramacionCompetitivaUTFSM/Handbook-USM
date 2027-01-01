@@ -2,7 +2,7 @@
  *Description:* Matrix elimination, runs on $O(n^3)$
  *Returns:* 0 if the system has no solution, 1 if it has exactly one and `INF` (2) if it has many. `ans` holds one solution unless the result is 0.
  *Requires:* `maths/modular/binary-pow.cpp`
- *Status:* Not tested
+ *Status:* Stress-tested
 */
 const double EPS = 1e-18;
 const int INF = 2; // it doesn't actually have to be infinity or a big number

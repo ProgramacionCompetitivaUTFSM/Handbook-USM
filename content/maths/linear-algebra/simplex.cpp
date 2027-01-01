@@ -1,5 +1,4 @@
 /*
- *Author:* KACTL Based
  *Description:* Solves a general linear maximization problem:
  maximize $c^T x$ subject to $A x <= b$, $x >= 0$.
  Returns $-infinity$ if infeasible, $infinity$ if unbounded,
@@ -14,7 +13,8 @@
     `lp_solver<double> lp(A, b, c);`
     `vector<double> x;`
     `double val = lp.solve(x);`
- *Status:* Tested
+ *Source:* KACTL `numerical/Simplex.h` (MIT, by Stanford)
+ *Status:* Stress-tested
 */
 template<class T>
 struct lp_solver {

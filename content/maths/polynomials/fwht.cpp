@@ -1,10 +1,9 @@
 /*
-  *Author:* 
   *Description:* Computes XOR, OR and AND convolution of two arrays in $O(n log n)$.
-  op = 0 -> OR, op = 1 -> AND, op = 2 -> XOR, mxn and n must be powers of two.
-  *Status:* Tested on CSES
+  op = 0 -> OR, op = 1 -> AND, op = 2 -> XOR, mxn and n must be powers of two. Uses `mod` from the template.
+  *Status:* Stress-tested, tested on CSES
 */
-const int mod = 1e9+7, mxn = (1<<20), op = 2;
+const int mxn = (1<<20), op = 2;
 const int inv2 = (mod+1) >> 1;
 struct fwht {
   int P1[mxn], P2[mxn];

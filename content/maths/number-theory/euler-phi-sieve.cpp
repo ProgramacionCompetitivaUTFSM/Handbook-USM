@@ -1,6 +1,6 @@
 /*
   *Description:* Return $phi(n)$ for all positive $n$, runs on $O(n log ( log ( n ) ) )$
-  *Status:* Not tested
+  *Status:* Stress-tested
 */
 struct euler_phi {
   vector<int> phi;

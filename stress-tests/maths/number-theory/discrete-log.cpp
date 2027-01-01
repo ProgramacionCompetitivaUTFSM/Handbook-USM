@@ -1,6 +1,9 @@
 // For small m, the expected answer comes from walking the powers of a. The
 // result must be a valid exponent, or -1 when no power is equal to b. For
 // large m, b is a known power of a, and 128-bit arithmetic checks the result.
+// Both binpow files are included on purpose: the result must not depend on
+// which of them a program has.
+#include "maths/modular/binary-pow.cpp"
 #include "maths/modular/binary-pow-128-bits.cpp"
 #include "maths/number-theory/discrete-log.cpp"
 #include "stress.h"
