@@ -1,5 +1,6 @@
 /*
  *Description:* Matrix elimination, runs on $O(n^3)$
+ *Returns:* 0 if the system has no solution, 1 if it has exactly one and `INF` (2) if it has many. `ans` holds one solution unless the result is 0.
  *Requires:* `maths/modular/binary-pow.cpp`
  *Status:* Not tested
 */
@@ -35,6 +36,14 @@ int gauss(vector<vector<ll>> a, vector<ll> & ans) {
   for (int i = 0; i < m; ++i)
     if (where[i] != -1)
       ans[i] = (a[where[i]][m] * binpow(a[where[i]][i], MOD - 2, MOD)) % MOD;
+
+  for (int i = 0; i < n; ++i) {
+    ll sum = 0;
+    for (int j = 0; j < m; ++j)
+      sum = (sum + ans[j] * a[i][j]) % MOD;
+    if ((sum - a[i][m]) % MOD != 0)
+      return 0;
+  }
 
   for (int i = 0; i < m; ++i)
     if (where[i] == -1)

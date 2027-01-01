@@ -4,7 +4,6 @@
  *Status:* Partially tested
 */
 const ld inf = 1e18;
-const ld eps = 1e-9;
 vector<point2d<ld>> hp_intersect(vector<halfplane> &H) {
   point2d<ld> box[4] = {{inf, inf}, {-inf, inf}, {-inf, -inf}, {inf, -inf}};
   for (int i = 0; i < 4; i++) {

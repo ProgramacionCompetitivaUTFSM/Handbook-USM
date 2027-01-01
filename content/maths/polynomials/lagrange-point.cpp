@@ -13,7 +13,7 @@ ll lagrange_point(vector<ll> & p, ll x, ll mod){
     vector<ll> ifact(n);
     ll fact = 1;
     for (ll i = 1; i < n; i++) fact = (fact*i)%mod;
-    ifact[n-1] = binpow(fact,mod-2);
+    ifact[n-1] = binpow(fact,mod-2,mod);
     for (ll i = n-2; i >= 0; i--) ifact[i] = (ifact[i+1]*(i+1))%mod;
     ll res = 0;
     for (int i = 1; i <= n; i++){
