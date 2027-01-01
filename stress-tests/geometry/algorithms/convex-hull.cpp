@@ -1,6 +1,6 @@
-// Brute force: a point is a vertex of the hull when no other point equals
-// it, it is not strictly between two other points, and it is not inside or
-// on the border of a triangle of three other points.
+// Brute force: a point is a vertex of the hull when it is not strictly
+// between two other points and it is not inside or on the border of a
+// triangle of three other points. The input repeats some points.
 #include "geometry/primitives/point-2d.cpp"
 #include "geometry/algorithms/convex-hull.cpp"
 #include "stress.h"
@@ -33,7 +33,10 @@ int main() {
       }
       if (vertex) expected.insert({pts[i].x, pts[i].y});
     }
-    vector<P> hull = convex_hull(pts);
+    vector<P> input = pts;
+    for (int i = rnd(0, 3); i > 0; i--) input.push_back(pts[rnd(0, n - 1)]);
+    shuffle(input.begin(), input.end(), stress::rng);
+    vector<P> hull = convex_hull(input);
     set<pair<ll, ll>> got;
     for (P p : hull) got.insert({p.x, p.y});
     CHECK(got == expected);

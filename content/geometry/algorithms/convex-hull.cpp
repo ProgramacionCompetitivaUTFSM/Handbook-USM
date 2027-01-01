@@ -9,6 +9,10 @@ vector<point2d<T>> convex_hull(vector<point2d<T>> cloud, bool ac = 0) {
   sort(cloud.begin(), cloud.end(), [](point2d<T> &a, point2d<T> &b) {
     return a.x < b.x or (a.x == b.x and a.y < b.y);
   });
+  cloud.erase(unique(cloud.begin(), cloud.end(), [](point2d<T> &a, point2d<T> &b) {
+    return a.x == b.x and a.y == b.y;
+  }), cloud.end());
+  n = cloud.size();
   if (n <= 2) return cloud;
   bool allCollinear = true;
   for (int i = 2; i < n; ++i) {
