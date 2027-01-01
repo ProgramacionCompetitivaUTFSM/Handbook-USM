@@ -1,5 +1,6 @@
 /*
  *Description:* Computes lowest common ancestor, precomputed in $O(V log V)$, $O(log V)$ per query, uses binary lifting and works for directed and undirected graphs.
+ *Usage:* `LCA lca(T); lca.dfs(root);` The constructor does not run `dfs`.
  *Status:* Tested
 */
 struct LCA {
@@ -16,6 +17,7 @@ struct LCA {
   }
   void dfs(int u = 0, int p = -1) {
     vis[u] = true;
+    if (p == -1) parent[u].assign(LOGN, u);
     for (int v : T[u]) {
       if (p != v) {
         depth[v] = depth[u] + 1;
