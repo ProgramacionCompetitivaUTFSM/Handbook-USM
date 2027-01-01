@@ -3,6 +3,7 @@
  * circumcircle Status:* Tested
  *Requires:* `geometry/primitives/point-2d.cpp`
  */
+template <typename T> int sign(T x, T eps = 1e-9) { return x > eps ? 1 : x < -eps ? -1 : 0; }
 template <typename T> struct circle {
   point2d<T> c;
   T r;

@@ -10,9 +10,7 @@ known_failures:
   dynamic-programming/optimization/li-chao-segment.cpp: redefines `inf`, which the template already defines
   geometry/algorithms/halfplane-intersection.cpp: redefines `inf` with another type, and halfplane.cpp needs `eps` before this file defines it
   geometry/algorithms/hull-diameter.cpp: compares point2d values with operator<, which point2d does not have
-  geometry/algorithms/minimum-enclosing-circle.cpp: calls a global `sign` function that no file defines
   geometry/algorithms/minimum-enclosing-sphere.cpp: uses `pos` outside the loop that declares it
-  geometry/primitives/circle.cpp: calls a global `sign` function that no file defines
   geometry/primitives/halfplane.cpp: uses `eps`, which only halfplane-intersection.cpp defines, and after this file
   graphs/connectivity/bfs.cpp: a code fragment that uses undeclared globals (visited, distance, q, adj)
   graphs/connectivity/dfs.cpp: uses undeclared globals (visited, adj)
