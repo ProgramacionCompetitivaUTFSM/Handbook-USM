@@ -2,11 +2,7 @@
 
 # Files that do not compile today, each with the reason. The check fails when
 # a file listed here starts to compile, so this list can only shrink.
-known_failures:
-  graphs/connectivity/bfs.cpp: a code fragment that uses undeclared globals (visited, distance, q, adj)
-  graphs/connectivity/dfs.cpp: uses undeclared globals (visited, adj)
-  graphs/mst/kruskal.cpp: uses undeclared globals (G, tree)
-  graphs/shortest-paths/floyd-warshall.cpp: a code fragment that uses undeclared globals (n, adj, distance, INF)
+known_failures: {}
 
 # g++ checks a template body only when something uses it, so every file with
 # a template needs an entry here. Other files can have one too.
