@@ -1,5 +1,6 @@
 /*
  *Description:* Add/remove intervals from a set of disjoint intervals $[L, R)$. Merges overlapping intervals on add. $O(log N)$.
+ *Source:* KACTL `various/IntervalContainer.h` (CC0)
  *Status:* KACTL based, not self tested
 */
 using pii = pair<int,int>;

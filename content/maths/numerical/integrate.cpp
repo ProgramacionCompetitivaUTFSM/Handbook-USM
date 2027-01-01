@@ -1,5 +1,6 @@
 /*
  *Description:* Adaptive Simpson's rule for numerical integration. Error proportional to $h^4$.
+ *Source:* KACTL `numerical/IntegrateAdaptive.h` (CC0)
  *Status:* KACTL based, not self tested
 */
 template<class F>

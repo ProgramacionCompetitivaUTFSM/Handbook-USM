@@ -1,5 +1,6 @@
 /*
  *Description:* Represents a forest of unrooted trees. You can add and remove edges (as long as the result is still a forest), and check whether two nodes are in the same tree. Runs on $O(log n)$ per operation.
+ *Source:* KACTL `graph/LinkCutTree.h` (no license stated)
  *Status:* Tested
 */
 struct Node { // Splay tree. Root's pp contains tree's parent.

@@ -2,6 +2,7 @@
  *Description:* Delaunay Triangulation using divide and conquer with quad-edges. Each circumcircle contains none of the input points. If all points are collinear, `tri` is empty. Uses `__int128` for circumcircle test (coords up to $10^9$).
  *Time:* $O(n log n)$
  *Requires:* `geometry/primitives/point-2d.cpp`
+ *Source:* KACTL `geometry/FastDelaunay.h` (MIT, by Philippe Legault)
  *Status:* Tested
  *Dependencies:* point2d
  */

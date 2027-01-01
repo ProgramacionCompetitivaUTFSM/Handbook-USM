@@ -1,5 +1,6 @@
 /*
  *Description:* Line container for convex hull trick optimization in DP
+ *Source:* KACTL `data-structures/LineContainer.h` (CC0)
  *Status:* Tested
 */
 const ll INF = 1e15;

@@ -2,6 +2,7 @@
  *Description:* FFT(a) computes $ hat(f(k)) = sum_x a[x] exp(2 pi i dot k x \/ N)$ for all $k$. $N$ must be a power of 2, runs on $O(N log N)$, where $N = |A| + |B|$
   - For convolution of complex numbers or more than two vectors: FFT, multiply pointwise, divide by $n$, reverse(start+1, end), FFT back.
   - Rounding is safe if $(sum a_i^2 + sum b_i^2)log_2(N) < 9 dot 10^14$ (in practice $10^16$; higher for random inputs).
+  *Source:* KACTL `numerical/FastFourierTransform.h` (CC0)
   *Status:* Highly tested (josupo.jp)
 */
 struct FFT {

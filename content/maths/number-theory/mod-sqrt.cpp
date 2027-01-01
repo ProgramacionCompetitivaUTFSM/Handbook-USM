@@ -1,5 +1,6 @@
 /*
  *Description:* Tonelli-Shanks. Finds $x$ s.t. $x^2 equiv a (mod p)$ ($-x$ gives the other). $O(log^2 p)$ worst case.
+ *Source:* KACTL `number-theory/ModSqrt.h` (CC0)
  *Status:* KACTL based, not self tested
 */
 ll modpow(ll b, ll e, ll m) {

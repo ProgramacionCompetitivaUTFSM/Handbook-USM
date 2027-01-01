@@ -1,5 +1,6 @@
 /*
  *Description:* Longest non-decreasing subsequence in $O(n log n)$, returns its indices and allow us to recover the sequence. For a strictly increasing subsequence, use `{S[i], 0}` in `lower_bound`
+ *Source:* KACTL `various/LIS.h` (CC0)
  *Status:* Highly tested
 */
 template <class I> vector<int> LIS(const vector<I> &S) {

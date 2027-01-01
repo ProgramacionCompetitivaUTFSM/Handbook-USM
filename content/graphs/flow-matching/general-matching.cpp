@@ -1,5 +1,6 @@
 /*
  *Description:* General graph matching via randomized Tutte matrix. Fails with probability $N / "mod"$. $O(N^3)$.
+ *Source:* KACTL `graph/GeneralMatching.h` (CC0; it includes `numerical/MatrixInverse-mod.h`, no license stated)
  *Status:* KACTL based, not self tested
 */
 const ll MOD = 998244353;

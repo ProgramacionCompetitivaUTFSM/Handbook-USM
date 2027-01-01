@@ -1,6 +1,7 @@
 /*
  *Description:* Area of intersection of a circle (center $c$, radius $r$) with a CCW polygon. $O(n)$. Uses point2d.
  *Requires:* `geometry/primitives/point-2d.cpp`
+ *Source:* KACTL `geometry/CirclePolygonIntersection.h` (CC0)
  *Status:* KACTL based, not self tested
 */
 using P = point2d<ld>;

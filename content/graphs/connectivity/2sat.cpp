@@ -1,6 +1,7 @@
 /*
  *Description:* 2-SAT solver. Negated variables use \~x. $O(N + E)$.
  *Usage:* `TwoSat ts(n); ts.either(0, ~3); ts.setValue(2); ts.solve();`
+ *Source:* KACTL `graph/2sat.h` (CC0)
  *Status:* KACTL based, not self tested
 */
 struct TwoSat {

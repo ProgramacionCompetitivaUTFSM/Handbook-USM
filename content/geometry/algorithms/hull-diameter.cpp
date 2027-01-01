@@ -1,6 +1,7 @@
 /*
  *Description:* Returns the two points with max distance on a convex hull (CCW, no collinear points). $O(n)$. Uses point2d.
  *Requires:* `geometry/primitives/point-2d.cpp`
+ *Source:* KACTL `geometry/HullDiameter.h` (Boost Software License)
  *Status:* KACTL based, not self tested
 */
 template<class T>

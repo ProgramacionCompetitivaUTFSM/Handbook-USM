@@ -1,6 +1,7 @@
 /*
  *Description:* Recovers $n$-order linear recurrence from first $2n$ terms. Output size $lt.eq n$. $O(N^2)$. Uses `mod` from the template.
  *Usage:* `berlekampMassey({0, 1, 1, 3, 5, 11})` returns `{1, 2}`
+ *Source:* KACTL `numerical/BerlekampMassey.h` (CC0)
  *Status:* KACTL based, not self tested
 */
 ll modpow(ll b, ll e, ll m = mod) {
