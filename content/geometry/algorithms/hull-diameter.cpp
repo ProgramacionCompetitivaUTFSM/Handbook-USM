@@ -9,7 +9,8 @@ array<point2d<T>,2> hull_diameter(vector<point2d<T>>& S) {
   pair<T, array<point2d<T>,2>> res = {0, {S[0], S[0]}};
   for (int i = 0; i < j;)
     for (;; j = (j+1)%n) {
-      res = max(res, {S[i].sqdist(S[j]), {S[i], S[j]}});
+      T d = S[i].sqdist(S[j]);
+      if (d > res.first) res = {d, {S[i], S[j]}};
       if (((S[(j+1)%n]-S[j])^(S[i+1]-S[i])) >= 0)
         { i++; break; }
     }

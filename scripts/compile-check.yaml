@@ -6,7 +6,6 @@ known_failures:
   data-structures/range-queries/extended-segment-tree.cpp: the example at the end of the file uses an undeclared vector `a`
   dynamic-programming/optimization/li-chao-segment.cpp: redefines `inf`, which the template already defines
   geometry/algorithms/halfplane-intersection.cpp: redefines `inf` with another type
-  geometry/algorithms/hull-diameter.cpp: compares point2d values with operator<, which point2d does not have
   geometry/algorithms/minimum-enclosing-sphere.cpp: uses `pos` outside the loop that declares it
   graphs/connectivity/bfs.cpp: a code fragment that uses undeclared globals (visited, distance, q, adj)
   graphs/connectivity/dfs.cpp: uses undeclared globals (visited, adj)
