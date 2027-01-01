@@ -1,5 +1,6 @@
 /*
  *Description:* Segment tree with lazy propagation, but now iterative. Build is $O(n)$, querys and updates are $O(log n)$
+ *Alternative to:* `data-structures/range-queries/segment-tree-lazy.cpp` (both define `segment_tree_lazy`)
  *Status:* Tested
 */
 template<class T1,class T2,T1 merge(T1&,T1&),void applyUpd(T1&,T2&,int), void pushUpd(T2&,T2&,int)>

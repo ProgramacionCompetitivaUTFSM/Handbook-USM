@@ -1,5 +1,6 @@
 /*
  *Description:* Allow us to answer queries offline with sqrt decomposition
+ *Alternative to:* `data-structures/range-queries/mo.cpp` (both define `query`)
  *Status:* Tested
 */
 struct query {
