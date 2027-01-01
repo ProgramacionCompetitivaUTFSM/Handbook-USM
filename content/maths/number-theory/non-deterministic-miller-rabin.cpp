@@ -1,5 +1,6 @@
 /*
   *Description:* Miller rabin using probabilistic algorithm
+  *Requires:* `maths/modular/binary-pow.cpp`, `maths/modular/mulmod.cpp`
   *Status:* Partially tested
 */
 bool nd_miller_rabin(ll n) {

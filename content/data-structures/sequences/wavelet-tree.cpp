@@ -1,5 +1,6 @@
 /*
  *Description:* Succint data structure to store strings in compressed space. It generalizes rank and select operations. Runs on $O(log sigma)$, where $sigma$ is the size of the alphabet
+ *Requires:* `data-structures/sequences/succinct-indexable-dictionary.cpp`
  *Status:* Tested
 */
 template<typename T, int MAXLOG>

@@ -1,5 +1,6 @@
 /*
  *Description:* Chinese remainder theorem
+ *Requires:* `maths/number-theory/extended-gcd.cpp`
  *Status:* Stress-tested
  */
 using lll = __int128_t;

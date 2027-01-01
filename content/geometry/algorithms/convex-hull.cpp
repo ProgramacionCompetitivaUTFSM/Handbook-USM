@@ -1,5 +1,6 @@
 /*
  *Description:* Get the convex hull of the cloud of points, allow collinear points if is needed
+ *Requires:* `geometry/primitives/point-2d.cpp`
  *Status:* Highly tested
 */
 template<typename T>

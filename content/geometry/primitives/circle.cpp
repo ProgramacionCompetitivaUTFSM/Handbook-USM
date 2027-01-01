@@ -1,6 +1,7 @@
 /*
  *Description:* 2D circle, constructors: empty, (center, radius), (a, b, c)
  * circumcircle Status:* Tested
+ *Requires:* `geometry/primitives/point-2d.cpp`
  */
 template <typename T> struct circle {
   point2d<T> c;

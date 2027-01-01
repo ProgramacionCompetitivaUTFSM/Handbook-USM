@@ -1,6 +1,7 @@
 /*
  *Description:* Minimum spanning arborescence (directed MST), optimized Edmonds/Chu-Liu algorithm using lazy skew heaps
  *Complexity:* $O(E log V)$, returns $(-1, emptyset)$ if not reachable
+ *Requires:* `data-structures/union-find/union-find-rollback.cpp`
  *Status:* Tested (Fastest Speedrun)
 */
 template <class T> struct fast_chu_liu {

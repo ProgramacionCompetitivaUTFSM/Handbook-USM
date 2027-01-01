@@ -1,6 +1,7 @@
 /*
  *Description:* 3D Convex Hull using randomized incremental algorithm. Exact integer arithmetic. Sets `degenerate=true` if less than 4 non-coplanar points.
  *Time:* $O(n log n)$ expected
+ *Requires:* `geometry/primitives/point-3d.cpp`
  *Status:* Tested
  */
 template <typename T> struct convex_hull_3d {

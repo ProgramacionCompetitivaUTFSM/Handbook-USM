@@ -1,5 +1,6 @@
 /*
  *Description:* Allow us to solve dynamic conectivity offline
+ *Requires:* `data-structures/union-find/union-find-rollback.cpp`
  *Status:* Tested
 */
 struct query{

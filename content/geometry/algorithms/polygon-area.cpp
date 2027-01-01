@@ -1,6 +1,7 @@
 /*
  *Description:* Get the area of a polygon
  - If you want the double of the area, just enable the flag
+ *Requires:* `geometry/primitives/point-2d.cpp`
  *Status:* Highly tested
 */
 template<typename T>

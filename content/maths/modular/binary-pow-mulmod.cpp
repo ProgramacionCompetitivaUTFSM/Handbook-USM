@@ -1,5 +1,6 @@
 /*
   *Description:* Binary pow using mulmod, mulmod can be changed.
+  *Requires:* `maths/modular/mulmod.cpp`
   *Status:* Partially tested
 */
 ll binpow(ll b, ll e, ll m){

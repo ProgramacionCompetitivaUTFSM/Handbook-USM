@@ -1,5 +1,6 @@
 /*
  *Description:* Calculate$space ^(b)a mod m$
+ *Requires:* `maths/number-theory/euler-phi.cpp`, `maths/modular/binary-pow.cpp`
  *Status:* Tested on josupo.jp
 */
 map<ll, ll> memophi;

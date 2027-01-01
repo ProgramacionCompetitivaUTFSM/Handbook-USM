@@ -1,5 +1,6 @@
 /*
  *Description:* Using divide and conquer, allow us to know what are the two nearest point between them
+ *Requires:* `geometry/primitives/point-2d.cpp`
  *Status:* Tested on CSES
 */
 #define sq(x) ((x)*(x))

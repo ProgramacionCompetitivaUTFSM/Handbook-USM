@@ -1,5 +1,6 @@
 /*
  *Description:* Get the minumum element of the queue, runs on $O(1)$ per operation amortized. Can be modified to get the maximum just changing the function
+ *Requires:* `data-structures/sequences/min-stack.cpp`
  *Status:* Tested on Maximum Subarray Sum II CSES
 */
 template <typename T>

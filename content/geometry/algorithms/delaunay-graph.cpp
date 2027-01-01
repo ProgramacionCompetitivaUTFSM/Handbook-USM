@@ -1,6 +1,7 @@
 /*
  *Description:* Planar graph of a Delaunay Triangulation with greedy walk and locate. `walk` finds nearest site. `locate` finds all equidistant nearest sites via BFS: 1 site $=$ Voronoi region, 2 $=$ edge, 3+ $=$ vertex (cocircular).
  *Time:* Build $O(n log n)$ | Walk $O(sqrt(n))$ expected | Locate $O(sqrt(n))$ expected
+ *Requires:* `geometry/algorithms/delaunay.cpp`
  *Status:* Tested
  *Dependencies:* point2d, delaunay
  */

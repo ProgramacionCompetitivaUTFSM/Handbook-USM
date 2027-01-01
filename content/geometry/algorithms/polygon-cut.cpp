@@ -1,5 +1,6 @@
 /*
  *Description:* Returns polygon with everything to the left of line $s -> e$ cut away. Uses point2d.
+ *Requires:* `geometry/primitives/point-2d.cpp`
  *Status:* KACTL based, not self tested
 */
 using P = point2d<ld>;

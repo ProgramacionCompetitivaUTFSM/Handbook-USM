@@ -1,5 +1,6 @@
 /*
  *Description:* Matrix elimination, runs on $O(n^3)$
+ *Requires:* `maths/modular/binary-pow.cpp`
  *Status:* Not tested
 */
 const double EPS = 1e-18;

@@ -1,5 +1,6 @@
 /*
  *Description:* Halfplane intersection
+ *Requires:* `geometry/primitives/halfplane.cpp`
  *Status:* Partially tested
 */
 const ld inf = 1e18;
