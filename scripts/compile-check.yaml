@@ -3,7 +3,6 @@
 # Files that do not compile today, each with the reason. The check fails when
 # a file listed here starts to compile, so this list can only shrink.
 known_failures:
-  data-structures/range-queries/extended-segment-tree.cpp: the example at the end of the file uses an undeclared vector `a`
   dynamic-programming/optimization/li-chao-segment.cpp: redefines `inf`, which the template already defines
   geometry/algorithms/halfplane-intersection.cpp: redefines `inf` with another type
   graphs/connectivity/bfs.cpp: a code fragment that uses undeclared globals (visited, distance, q, adj)
@@ -46,7 +45,8 @@ instantiations:
       ll cc_init(ll l, ll r);
       template struct dynamic_segment_tree<ll, ll, cc_merge, cc_init>;
   data-structures/range-queries/extended-segment-tree.cpp:
-    code: ""  # the file ends with its own example
+    code: |
+      template struct extended_segment_tree<tree_node, query_input, query_output>;
   data-structures/range-queries/fenwick-tree-with-walk.cpp:
     code: |
       void cc_use() { fenwick_tree_with_walk ft(8); ft.walk(1); }

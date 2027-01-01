@@ -32,8 +32,8 @@ struct extended_segment_tree{
 	void update(int i, int l, int r, int pos, tree_node &x){
 		if (l == r){ ST[i] = x; return; }
 		int mid = (l + r) / 2;
-		if (l <= mid) update(i << 1, l, mid, pos, x);
-		if (r > mid) update(i << 1 | 1, mid + 1, r, pos, x);
+		if (pos <= mid) update(i << 1, l, mid, pos, x);
+		else update(i << 1 | 1, mid + 1, r, pos, x);
 		ST[i].update(pos - l, x);
 	}
 	void update(int pos, tree_node &x){
@@ -86,4 +86,4 @@ struct tree_node{
 		n = a.size();
 	}
 };
-extended_segment_tree<tree_node, query_output, query_input> EST(a);
+// extended_segment_tree<tree_node, query_input, query_output> EST(a);
