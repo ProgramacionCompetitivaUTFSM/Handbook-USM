@@ -118,7 +118,9 @@ Each file in `stress-tests/` is a program that compares code from `content/`
 against a brute force on random inputs. The runner builds each test with
 `-fsanitize=address,undefined` and `-D_GLIBCXX_DEBUG`, so an out-of-bounds
 access or a signed overflow also fails the test. A test fails when it exits
-with a nonzero code or runs for more than 120 seconds.
+with a nonzero code, runs for more than 120 seconds or uses more than 2 GB
+of memory. The runner handles two tests at a time. Use `--jobs` to change
+that.
 
 To add a test:
 

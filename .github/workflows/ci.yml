@@ -39,7 +39,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: g++ --version
-      - run: python3 scripts/run-stress-tests.py
+      - run: python3 scripts/run-stress-tests.py --jobs 4
 
   compile:
     runs-on: ubuntu-latest

@@ -20,7 +20,15 @@ FLAGS = [
 ]
 # Many structures in the handbook allocate nodes with `new` and never free
 # them, which is fine in a contest. Leak reports would hide real failures.
-RUN_ENV = {"ASAN_OPTIONS": "detect_leaks=0", "UBSAN_OPTIONS": "print_stacktrace=1"}
+# The memory limit stops a test that allocates without end before it takes
+# the machine down.
+MEMORY_LIMIT_MB = 2048
+RUN_ENV = {
+    "ASAN_OPTIONS": f"detect_leaks=0:hard_rss_limit_mb={MEMORY_LIMIT_MB}",
+    "UBSAN_OPTIONS": "print_stacktrace=1",
+}
+# Each job can use up to the memory limit above, so the default stays low.
+DEFAULT_JOBS = min(2, os.cpu_count() or 1)
 
 
 def run_one(test, root, prelude, workdir, timeout):
@@ -59,7 +67,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("filters", nargs="*", help="run only the tests whose path contains one of these")
     parser.add_argument("--timeout", type=int, default=120, help="seconds for each test (default 120)")
-    parser.add_argument("--jobs", type=int, default=os.cpu_count())
+    parser.add_argument("--jobs", type=int, default=DEFAULT_JOBS, help=f"tests built and run at once (default {DEFAULT_JOBS})")
     args = parser.parse_args()
 
     tests_dir = os.path.join(root, "stress-tests")

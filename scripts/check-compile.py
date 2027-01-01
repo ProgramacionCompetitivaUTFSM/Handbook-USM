@@ -121,7 +121,7 @@ def main():
     parser.add_argument("--config", default=os.path.join(here, "compile-check.yaml"))
     parser.add_argument("--only", nargs="+", metavar="FILE", help="check only these files, relative to content/")
     parser.add_argument("--warnings", action="store_true", help="print every warning, not only the count")
-    parser.add_argument("--jobs", type=int, default=os.cpu_count())
+    parser.add_argument("--jobs", type=int, default=min(4, os.cpu_count() or 1), help="compilers run at once (default 4)")
     args = parser.parse_args()
 
     content = Content(os.path.abspath(args.content_dir))
