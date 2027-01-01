@@ -50,8 +50,21 @@ order of the PDF.
    ```cpp
    /*
     *Description:* Range minimum queries in $O(1)$ after $O(n log n)$ build.
-    *Status:* Tested on CSES
+    *Status:* Stress-tested, tested on CSES
    */
+   ```
+
+   Write the `*Status:*` line in one of these forms:
+
+   - `Stress-tested` if the file has a test in `stress-tests/`.
+   - `Stress-tested, tested on <judge>` if a judge also accepted it.
+   - `Not tested` otherwise.
+
+   If the code comes from another notebook, add a `*Source:*` line with the
+   file and its license:
+
+   ```cpp
+    *Source:* KACTL `strings/AhoCorasick.h` (CC0)
    ```
 
    A `.py` file uses a `"""` docstring in the same way.
