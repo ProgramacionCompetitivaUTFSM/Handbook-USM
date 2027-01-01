@@ -8,10 +8,9 @@ known_failures:
   data-structures/range-queries/segment-tree-with-walk.cpp: does not inherit the constructors of segment_tree, so `segment_tree_with_walk<T, f> st(a)` does not compile
   data-structures/sequences/wavelet-tree.cpp: kth_largest calls kth with 3 arguments, but kth takes 5
   dynamic-programming/optimization/li-chao-segment.cpp: redefines `inf`, which the template already defines
-  geometry/algorithms/halfplane-intersection.cpp: redefines `inf` with another type, and halfplane.cpp needs `eps` before this file defines it
+  geometry/algorithms/halfplane-intersection.cpp: redefines `inf` with another type
   geometry/algorithms/hull-diameter.cpp: compares point2d values with operator<, which point2d does not have
   geometry/algorithms/minimum-enclosing-sphere.cpp: uses `pos` outside the loop that declares it
-  geometry/primitives/halfplane.cpp: uses `eps`, which only halfplane-intersection.cpp defines, and after this file
   graphs/connectivity/bfs.cpp: a code fragment that uses undeclared globals (visited, distance, q, adj)
   graphs/connectivity/dfs.cpp: uses undeclared globals (visited, adj)
   graphs/flow-matching/flow-with-demands.cpp: redefines `inf`, which the template already defines

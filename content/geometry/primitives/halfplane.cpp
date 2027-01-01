@@ -3,6 +3,7 @@
  *Requires:* `geometry/primitives/point-2d.cpp`
  *Status:* Partially tested
 */
+const ld eps = 1e-9;
 struct halfplane {
   point2d<ld> p, pq;
   ld angle;
