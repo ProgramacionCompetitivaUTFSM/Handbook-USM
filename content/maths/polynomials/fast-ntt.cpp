@@ -5,6 +5,7 @@
     - 9223372036737335297, 3
     - 2013265921, 31
   requires binpow(be careful with overflow), and montgomery
+ *Requires:* `maths/modular/montgomery.cpp`
  *Status:* Tested on codeforces, every prime above
 */
 using ull = uint64_t;

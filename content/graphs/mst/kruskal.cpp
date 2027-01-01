@@ -1,5 +1,6 @@
 /*
  *Description:* Minimum spanning tree in $O(E log E)$
+ *Requires:* `data-structures/union-find/union-find.cpp`
  *Status:* Tested
 */
 struct Edge {

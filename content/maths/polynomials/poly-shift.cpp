@@ -1,5 +1,6 @@
 /*
  *Description:* Solves $f(x + c) = sum_0^(n-1) b_i dot x^i$
+ *Requires:* `maths/polynomials/ntt.cpp`, `maths/combinatorics/factorial.cpp`
  *Status:* Tested
 */
 vector<ll> polyShift(vector<ll> &a, ll shift) {

@@ -1,6 +1,7 @@
 /*
  *Description:* Computes the first n elements of the inverse series of a polynomial, 
  requires fast_ntt, and good modulus.
+ *Requires:* `maths/polynomials/fast-ntt.cpp`
  *Status:* Tested on yosupo
 */
 using ull = uint64_t;

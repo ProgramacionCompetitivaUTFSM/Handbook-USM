@@ -21,6 +21,26 @@ jobs:
       - run: python scripts/check-tracker.py tracker.yaml content
       - run: python scripts/check-tracker.py tracker-wf.yaml content --subset
 
+  check-compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - run: g++ --version
+      - run: python scripts/check-compile.py
+
+  stress-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: g++ --version
+      - run: python3 scripts/run-stress-tests.py --jobs 4
+
   compile:
     runs-on: ubuntu-latest
     strategy:

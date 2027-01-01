@@ -3,6 +3,7 @@
   Posible primes and their roots:
     - 998244353, 3
     - 9223372036737335297, 3
+ *Requires:* `maths/modular/binary-pow.cpp`
  *Status:* Tested only using 998244353 as mod
 */
 template<int mod, int root>

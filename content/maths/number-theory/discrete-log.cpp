@@ -1,6 +1,7 @@
 /*
   *Author:* Marcos Kolodny (MarcosK)
   *Description:* Returns $x$ such that $a^x = b (mod m)$ or $-1$ if inexistent
+  *Requires:* `maths/modular/binary-pow.cpp`
   *Status:* Tested on josupo.jp
 */
 ll discrete_log(ll a,ll b,ll m) {

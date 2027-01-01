@@ -1,5 +1,6 @@
 /*
  *Description:* Segment implementation
+ *Requires:* `geometry/primitives/point-2d.cpp`
  *Status:* Partially tested
 */
 template<typename T>

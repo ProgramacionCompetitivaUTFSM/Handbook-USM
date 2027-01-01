@@ -1,6 +1,7 @@
 /*
  *Description:* 3D Sphere defined by center point and radius.
  Supports containment testing with epsilon tolerance.
+ *Requires:* `geometry/primitives/point-3d.cpp`
  *Status:* Tested
 */
 template <typename T> struct sphere {

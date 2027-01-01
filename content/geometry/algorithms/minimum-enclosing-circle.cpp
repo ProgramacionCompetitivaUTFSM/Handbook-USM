@@ -1,5 +1,6 @@
 /*
  *Description:* Minimum enclosing circle, Welzl algorithm $O(n)$ expected
+ *Requires:* `geometry/primitives/circle.cpp`
  *Status:* Tested
  */
 circle<ld> minimum_enclosing_circle(vector<point2d<ld>> p) {

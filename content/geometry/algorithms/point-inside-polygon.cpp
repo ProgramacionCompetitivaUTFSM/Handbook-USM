@@ -3,6 +3,7 @@
  - 0: Bounds
  - 1: Inside
  - -1: Out
+ *Requires:* `geometry/primitives/segment.cpp`
  *Status:* Tested
 */
 template<typename T>

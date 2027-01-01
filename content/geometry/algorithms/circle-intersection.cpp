@@ -1,5 +1,6 @@
 /*
  *Description:* Computes the pair of points where two circles intersect. Returns false if no intersection. Uses point2d.
+ *Requires:* `geometry/primitives/point-2d.cpp`
  *Status:* KACTL based, not self tested
 */
 using P = point2d<ld>;

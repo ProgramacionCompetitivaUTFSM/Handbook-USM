@@ -1,5 +1,6 @@
 /*
  *Description:* Halfplane
+ *Requires:* `geometry/primitives/point-2d.cpp`
  *Status:* Partially tested
 */
 struct halfplane {

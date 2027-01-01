@@ -2,6 +2,7 @@
  *Description:* Point inside convex polygon (CCW, lowest-leftmost first)
  *Returns:* 1 inside, 0 border, -1 outside
  *Complexity:* $O(log n)$
+ *Requires:* `geometry/primitives/point-2d.cpp`
  */
 template <typename T> int in_convex(vector<point2d<T>> &P, point2d<T> q) {
   int n = P.size();
