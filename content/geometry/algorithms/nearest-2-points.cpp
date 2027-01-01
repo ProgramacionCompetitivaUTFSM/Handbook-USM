@@ -1,12 +1,12 @@
 /*
- *Description:* Using divide and conquer, allow us to know what are the two nearest point between them
+ *Description:* Using divide and conquer, allow us to know what are the two nearest point between them. Coordinates up to $10^9$ in absolute value
  *Requires:* `geometry/primitives/point-2d.cpp`
  *Status:* Tested on CSES
 */
 #define sq(x) ((x)*(x))
 template <typename T>
 pair<point2d<T>, point2d<T>> nearest_points(vector<point2d<T>> &P, int l, int r) {
-  const T INF = 1e10;
+  const T INF = 1e9;
   if (r-l == 1) return {P[l], P[r]};
   if (l >= r) return {{INF, INF}, {-INF, -INF}};
  
@@ -17,6 +17,7 @@ pair<point2d<T>, point2d<T>> nearest_points(vector<point2d<T>> &P, int l, int r)
   D = (D1.first.sqdist(D1.second) <= D2.first.sqdist(D2.second) ? D1 : D2);
  
   T d = D.first.sqdist(D.second), x_center = (P[m].x + P[m+1].x)/2;
+  if (d == 0) return D;
   vector<point2d<T>> Pk;
   for (int i = l; i <= r; i++)
     if (sq(P[i].x-x_center) <= d)
