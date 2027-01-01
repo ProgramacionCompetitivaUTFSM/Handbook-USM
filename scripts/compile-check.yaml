@@ -3,17 +3,10 @@
 # Files that do not compile today, each with the reason. The check fails when
 # a file listed here starts to compile, so this list can only shrink.
 known_failures:
-  dynamic-programming/optimization/li-chao-segment.cpp: redefines `inf`, which the template already defines
-  geometry/algorithms/halfplane-intersection.cpp: redefines `inf` with another type
   graphs/connectivity/bfs.cpp: a code fragment that uses undeclared globals (visited, distance, q, adj)
   graphs/connectivity/dfs.cpp: uses undeclared globals (visited, adj)
-  graphs/flow-matching/flow-with-demands.cpp: redefines `inf`, which the template already defines
   graphs/mst/kruskal.cpp: uses undeclared globals (G, tree)
   graphs/shortest-paths/floyd-warshall.cpp: a code fragment that uses undeclared globals (n, adj, distance, INF)
-  maths/numerical/berlekamp-massey.cpp: redefines `mod`, which the template already defines
-  maths/numerical/linear-recurrence.cpp: redefines `mod`, which the template already defines
-  maths/polynomials/fwht.cpp: redefines `mod` with another type
-  maths/polynomials/sieveking-kung.cpp: redefines `mod` with another type
 
 # g++ checks a template body only when something uses it, so every file with
 # a template needs an entry here. Other files can have one too.
