@@ -4,6 +4,17 @@
 # a file listed here starts to compile, so this list can only shrink.
 known_failures: {}
 
+# Groups of files that a program can need at the same time. Each group is
+# compiled as one program, after the template, so two files that define the
+# same name fail the check. Files that are alternatives to each other, such
+# as the two rolling hashes, do not belong here.
+together:
+  - [graphs/connectivity/tarjan-bcc.cpp, graphs/connectivity/tarjan-scc.cpp]
+  - [data-structures/range-queries/mo.cpp, data-structures/range-queries/pbs.cpp, data-structures/range-queries/query-tree.cpp]
+  - [maths/numerical/berlekamp-massey.cpp, maths/numerical/linear-recurrence.cpp]
+  - [maths/modular/binary-pow.cpp, maths/number-theory/miller-rabin.cpp, maths/number-theory/discrete-log.cpp, maths/linear-algebra/matrix.cpp]
+  - [geometry/algorithms/minimum-enclosing-circle.cpp, geometry/algorithms/halfplane-intersection.cpp, geometry/primitives/segment.cpp]
+
 # g++ checks a template body only when something uses it, so every file with
 # a template needs an entry here. Other files can have one too.
 #   uses: extra files to include after the file, only for this instantiation.
