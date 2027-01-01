@@ -22,7 +22,7 @@ struct components {
     for (; (int)history.size() > chk; history.pop_back())
       parent[history.back()] = history.back();
   }
-  bool check(query q) { return find(q.l) == find(q.r); }
+  bool check(pbs_query q) { return find(q.l) == find(q.r); }
 };
 
 // Is the sum of the applied values at least l? Applying an operation twice
@@ -36,13 +36,13 @@ struct running_sum {
   void rollback(int chk) {
     for (; (int)history.size() > chk; history.pop_back()) sum -= history.back();
   }
-  bool check(query q) { return sum >= q.l; }
+  bool check(pbs_query q) { return sum >= q.l; }
 };
 
 template <class DS, class... Args>
-void check(int m, vector<query> queries, Args... args) {
+void check(int m, vector<pbs_query> queries, Args... args) {
   vector<ll> expected;
-  for (query q : queries) {
+  for (pbs_query q : queries) {
     DS ds(args...);
     int t = 0;
     do {
@@ -60,7 +60,7 @@ int main() {
     int n = rnd(2, 10), m = rnd(0, 15), q = rnd(0, 10);
     vector<pair<int, int>> edges(m + 1);
     for (int i = 1; i <= m; i++) edges[i] = {rnd(0, n - 1), rnd(0, n - 1)};
-    vector<query> queries(q);
+    vector<pbs_query> queries(q);
     for (int i = 0; i < q; i++) {
       int u = rnd(0, n - 2);
       queries[i] = {u, rnd(u + 1, n - 1), i};
@@ -71,7 +71,7 @@ int main() {
     int m = rnd(0, 15), q = rnd(0, 10);
     vector<ll> values(m + 1);
     for (int i = 1; i <= m; i++) values[i] = rnd(0, 10);
-    vector<query> queries(q);
+    vector<pbs_query> queries(q);
     for (int i = 0; i < q; i++) queries[i] = {rnd(1, 100), 0, i};
     check<running_sum>(m, queries, values);
   }
