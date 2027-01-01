@@ -59,7 +59,7 @@ struct Eppstein {
     P[t].s++;
     return t;
   }
-  int nextPath() {
+  T nextPath() {
     if (Q.empty()) return -1;
     auto v = Q.top(); Q.pop();
     for (int i : P[v.y].E) if (i)
@@ -68,4 +68,6 @@ struct Eppstein {
     if (t) Q.push({ v.x - P[t].x.y, t });
     return shortest - v.x;
   }
+  #undef x
+  #undef y
 };
