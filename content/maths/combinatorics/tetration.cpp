@@ -9,9 +9,9 @@ ll tetration(ll a, ll b, ll m) {
   if (a == 0) return (b+1) % 2 % m;
   if (a == 1 or b == 0) return 1;
   if (b == 1) return a % m;
-  if (a == 2 and b == 2) return 4 % m;
+  if (b == 2) return binpow(a, a, m);
   if (a == 2 and b == 3) return 16 % m;
-  if (a == 3 and b == 2) return 27 % m;
+  if (a == 2 and b == 4) return 65536 % m;
   if (memophi.find(m) == memophi.end()) 
     memophi[m] = phi(m);
   ll tot = memophi[m];
