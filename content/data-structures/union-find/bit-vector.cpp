@@ -33,8 +33,8 @@ struct bit_vector {
   }
   friend std::ostream& operator<<(std::ostream& os, const bit_vector& bv) {
     for(uint64_t i = 0; i < bv.size; i++) {
-      if(bv.bv[i / 64] < (1ULL << 32) && (i % 64) >= 32) cout << 0;
-      else cout << ((bv.bv[i / 64] & (1ULL << (i % 64))) ? 1 : 0);
+      if(bv.bv[i / 64] < (1ULL << 32) && (i % 64) >= 32) os << 0;
+      else os << ((bv.bv[i / 64] & (1ULL << (i % 64))) ? 1 : 0);
     }
     return os;
   }
