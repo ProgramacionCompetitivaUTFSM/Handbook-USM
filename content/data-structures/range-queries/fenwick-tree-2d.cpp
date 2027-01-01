@@ -1,6 +1,6 @@
 /*
  *Description:* 2D Range queries. 0-Indexed. Precomputed in $O(n dot m)$. Runs in $O(log n dot log m)$ per operation.
- *Status:* Tested on CSES
+ *Status:* Stress-tested, tested on CSES
 */
 struct fenwick_tree_2d {
   int N, M;

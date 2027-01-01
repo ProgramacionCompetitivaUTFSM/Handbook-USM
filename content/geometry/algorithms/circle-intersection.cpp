@@ -2,7 +2,7 @@
  *Description:* Computes the pair of points where two circles intersect. Returns false if no intersection. Uses point2d.
  *Requires:* `geometry/primitives/point-2d.cpp`
  *Source:* KACTL `geometry/CircleIntersection.h` (CC0)
- *Status:* KACTL based, not self tested
+ *Status:* Stress-tested
 */
 using P = point2d<ld>;
 bool circle_inter(P a, P b, ld r1, ld r2,

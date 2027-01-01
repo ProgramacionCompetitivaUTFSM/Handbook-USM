@@ -1,7 +1,7 @@
 /*
  *Description:* Line container for convex hull trick optimization in DP
  *Source:* KACTL `data-structures/LineContainer.h` (CC0)
- *Status:* Tested
+ *Status:* Stress-tested
 */
 const ll INF = 1e15;
 struct Line {

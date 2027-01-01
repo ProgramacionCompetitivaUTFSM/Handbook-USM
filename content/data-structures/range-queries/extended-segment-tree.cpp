@@ -1,6 +1,6 @@
 /*
  *Description:* More flexible version of normal segment tree, same time complexities
- *Status:* Tested
+ *Status:* Stress-tested
 */
 template<class tree_node, class query_input, class query_output>
 struct extended_segment_tree{

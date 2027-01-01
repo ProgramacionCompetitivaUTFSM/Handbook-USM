@@ -3,7 +3,7 @@
  *Time:* $O(n log n)$
  *Requires:* `geometry/primitives/point-2d.cpp`
  *Source:* KACTL `geometry/FastDelaunay.h` (MIT, by Philippe Legault)
- *Status:* Tested
+ *Status:* Stress-tested
  *Dependencies:* point2d
  */
 template <typename T> struct delaunay {

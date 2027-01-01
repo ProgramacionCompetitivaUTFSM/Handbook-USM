@@ -2,7 +2,7 @@
  *Author:* Abner Vidal
  *Description:* Flow algorithm with complexity  $O (|V|^2 dot sqrt(|E|))$
  *Important:* The capacities of the edges that leave the source must add up to at most the maximum value of `T`
- *Status:* Tested on CSES
+ *Status:* Stress-tested, tested on CSES
 */
 template<class T>
 struct hlpp {

@@ -1,6 +1,6 @@
 /*
  *Description:* Suffix automaton (DAWG) for string processing, $O(n)$ construction
- *Status:* Tested
+ *Status:* Stress-tested
 */
 struct SuffixAutomaton {
   struct state {

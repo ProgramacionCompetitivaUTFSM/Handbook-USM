@@ -1,6 +1,6 @@
 /*
  *Description:* All shortest path, runs on $O(V^3)$. `adj[i][j]` is the weight of the edge from $i$ to $j$, or 0 if there is none
- *Status:* Tested
+ *Status:* Stress-tested
 */
 vector<vector<ll>> floyd_warshall(vector<vector<ll>> &adj, ll INF = 1e18) {
   int n = adj.size();

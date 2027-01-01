@@ -4,7 +4,7 @@
     - 998244353, 3
   `mod` is an `int` template parameter, so it must be below $2^31$.
  *Requires:* `maths/modular/binary-pow.cpp`
- *Status:* Tested only using 998244353 as mod
+ *Status:* Stress-tested with 998244353 as mod
 */
 template<int mod, int root>
 struct NTT {

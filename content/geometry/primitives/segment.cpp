@@ -1,7 +1,7 @@
 /*
  *Description:* Segment implementation
  *Requires:* `geometry/primitives/point-2d.cpp`
- *Status:* Partially tested
+ *Status:* Stress-tested
 */
 template<typename T>
 struct segment {

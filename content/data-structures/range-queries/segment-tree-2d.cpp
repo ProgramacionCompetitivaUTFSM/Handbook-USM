@@ -1,6 +1,6 @@
 /*
  *Description:* 2D Range queries, Runs on $O(log n dot log m)$ per operation
- *Status:* Tested
+ *Status:* Stress-tested
 */
 template<class T, T merge(T,T)>
 struct segment_tree2d {

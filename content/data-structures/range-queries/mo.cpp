@@ -1,6 +1,6 @@
 /*
  *Description:* Allow us to answer queries offline with sqrt decomposition
- *Status:* Tested
+ *Status:* Stress-tested
 */
 struct query {
   ll l, r, i;

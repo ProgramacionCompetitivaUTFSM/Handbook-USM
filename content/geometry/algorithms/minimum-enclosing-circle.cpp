@@ -1,7 +1,7 @@
 /*
  *Description:* Minimum enclosing circle, Welzl algorithm $O(n)$ expected
  *Requires:* `geometry/primitives/circle.cpp`
- *Status:* Tested
+ *Status:* Stress-tested
  */
 circle<ld> minimum_enclosing_circle(vector<point2d<ld>> p) {
   mt19937 rng(chrono::steady_clock::now().time_since_epoch().count());

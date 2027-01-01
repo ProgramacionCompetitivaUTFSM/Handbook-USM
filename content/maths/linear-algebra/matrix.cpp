@@ -1,7 +1,7 @@
 /*
  *Author:* Carlos Lagos
  *Description:* Matrix operations including multiplication and binary exponentiation
- *Status:* Tested
+ *Status:* Stress-tested
 */
 
 template<class T>

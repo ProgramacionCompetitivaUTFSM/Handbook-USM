@@ -1,7 +1,7 @@
 /*
  *Description:* Given lines mantains a convex space to minimum queries, $a$ is the slope and $b$ the constant. For maximum queries, add $-a$ and $-b$ and negate the result.
  *Important:* Add the lines sorted by $a$ and then by $b$, both increasing
- *Status:* Partially tested
+ *Status:* Stress-tested
 */
 struct convex_hull_trick {
   vector<ll> A, B;

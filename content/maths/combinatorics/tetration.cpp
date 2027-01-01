@@ -1,7 +1,7 @@
 /*
  *Description:* Calculate$space ^(b)a mod m$
  *Requires:* `maths/number-theory/euler-phi.cpp`, `maths/modular/binary-pow.cpp`
- *Status:* Tested on josupo.jp
+ *Status:* Stress-tested, tested on Yosupo
 */
 map<ll, ll> memophi;
 ll tetration(ll a, ll b, ll m) {

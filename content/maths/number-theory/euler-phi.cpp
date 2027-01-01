@@ -1,6 +1,6 @@
 /*
   *Description:* Return $phi(n)$, runs on $O(sqrt(n))$
-  *Status:* Not tested
+  *Status:* Stress-tested
 */
 ll phi(ll n) {
   ll result = n;

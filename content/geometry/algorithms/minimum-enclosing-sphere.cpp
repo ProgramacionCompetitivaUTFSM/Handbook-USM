@@ -2,7 +2,7 @@
  *Description:* Smallest Enclosing Sphere using simulated annealing
  *Time:* $O("iterations" dot n)$, roughly $O(n)$ with high constant
  *Requires:* `geometry/primitives/sphere.cpp`
- *Status:* Tested
+ *Status:* Stress-tested
  */
 
 template <typename T>

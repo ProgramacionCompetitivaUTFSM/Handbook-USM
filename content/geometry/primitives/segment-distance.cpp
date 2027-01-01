@@ -2,7 +2,7 @@
  *Description:* Shortest distance from point $p$ to segment $s$-$e$. Uses point2d.
  *Requires:* `geometry/primitives/point-2d.cpp`
  *Source:* KACTL `geometry/SegmentDistance.h` (CC0)
- *Status:* KACTL based, not self tested
+ *Status:* Stress-tested
 */
 using P = point2d<ld>;
 ld seg_dist(P s, P e, P p) {

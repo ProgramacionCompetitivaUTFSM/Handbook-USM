@@ -1,6 +1,6 @@
 /*
  *Description:* Same utility of normal union-find, but you can rollback the last union. Runs on $O( alpha (n) ) $
- *Status:* Highly tested
+ *Status:* Stress-tested, highly tested
 */
 struct op{
   int v,u;

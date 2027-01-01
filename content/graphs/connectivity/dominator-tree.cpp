@@ -1,6 +1,6 @@
 /*
   *Description:* Computes the immediate dominator of every node in a directed graph in O((|E|+|V|)log(|V|)).
-  *Status:* Tested on CSES
+  *Status:* Stress-tested, tested on CSES
 */
 struct dominator_tree {
     int n,l,s;

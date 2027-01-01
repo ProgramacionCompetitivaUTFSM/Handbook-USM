@@ -1,6 +1,6 @@
 /*
  *Description:* Get all prime factors of $n$, runs on $O(sqrt(n))$
- *Status:* Highly tested
+ *Status:* Stress-tested, highly tested
 */
 vector<ll> primeFactors(ll n) {
   vector<ll> factors;

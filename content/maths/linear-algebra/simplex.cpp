@@ -14,7 +14,7 @@
     `vector<double> x;`
     `double val = lp.solve(x);`
  *Source:* KACTL `numerical/Simplex.h` (MIT, by Stanford)
- *Status:* Tested
+ *Status:* Stress-tested
 */
 template<class T>
 struct lp_solver {

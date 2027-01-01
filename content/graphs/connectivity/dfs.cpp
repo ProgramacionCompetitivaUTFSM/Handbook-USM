@@ -1,6 +1,6 @@
 /*
  *Description:* Just traverse a graph in dfs order
- *Status:* Tested
+ *Status:* Stress-tested
 */
 void dfs(int s, vector<vector<int>> &adj, vector<bool> &visited) {
   if (visited[s]) return;

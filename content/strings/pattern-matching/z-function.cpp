@@ -1,6 +1,6 @@
 /*
  *Description:* Z-algorithm for string matching, finds all occurrences in $O(n+m)$
- *Status:* Tested
+ *Status:* Stress-tested
 */
 struct Z {
   int n, m;

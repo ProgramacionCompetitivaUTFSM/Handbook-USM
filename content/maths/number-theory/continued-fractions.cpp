@@ -1,7 +1,7 @@
 /*
  *Description:* Given $N$ and real $x gt.eq 0$, finds closest rational $p\/q$ with $p, q lt.eq N$. $O(log N)$.
  *Source:* KACTL `number-theory/ContinuedFractions.h` (CC0)
- *Status:* KACTL based, not self tested
+ *Status:* Stress-tested
 */
 pair<ll,ll> approximate(ld x, ll N) {
   ll LP = 0, LQ = 1, P = 1, Q = 0;

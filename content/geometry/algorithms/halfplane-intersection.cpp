@@ -1,7 +1,7 @@
 /*
  *Description:* Halfplane intersection. Returns the vertices of the region. For an empty region it returns no points, or points that span no area
  *Requires:* `geometry/primitives/halfplane.cpp`
- *Status:* Partially tested
+ *Status:* Stress-tested
 */
 vector<point2d<ld>> hp_intersect(vector<halfplane> &H) {
   const ld inf = 1e18;

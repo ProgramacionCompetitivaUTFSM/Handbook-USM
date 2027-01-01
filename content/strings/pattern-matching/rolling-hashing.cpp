@@ -1,6 +1,6 @@
 /*
  *Description:* Rolling hash for fast substring comparison, single hash function
- *Status:* Tested
+ *Status:* Stress-tested
 */
 template<class T>
 struct rolling_hashing {

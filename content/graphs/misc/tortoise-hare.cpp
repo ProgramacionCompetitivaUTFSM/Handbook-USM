@@ -1,6 +1,6 @@
 /*
  *Description:* Allow us to find cycles in any function
- *Status:* Not tested
+ *Status:* Stress-tested
 */
 template<typename T, T f(T)>
 pair<ll, ll> tortoise_hare(T x0) {  

@@ -1,6 +1,6 @@
 /*
  *Description:* The nodes are created when the some value is updated, enabling queries in intervals like $[0, 10^12]$. Overall complexity is $O(Q log N)$
- *Status:* Not tested
+ *Status:* Stress-tested
 */
 template <
     class T,           // Data type of the nodes

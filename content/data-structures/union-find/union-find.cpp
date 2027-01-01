@@ -1,7 +1,7 @@
 /*
  *Description:* Finds sets and merges elements, complexity $O( alpha(n))$. $alpha(10^(600)) approx 4$
  *Source:* KACTL `data-structures/UnionFind.h` (CC0)
- *Status:* Highly tested
+ *Status:* Stress-tested, highly tested
 */
 struct union_find {
   vector<int> e;

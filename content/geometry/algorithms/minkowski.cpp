@@ -2,6 +2,7 @@
  *Description:* Minkowski sum of two CONVEX polygons (handles degenerate)
  *Complexity:* $O(n + m)$
  *Requires:* `geometry/algorithms/convex-hull.cpp`
+ *Status:* Stress-tested
 */
 template <typename T>
 vector<point2d<T>> minkowski(vector<point2d<T>> p, vector<point2d<T>> q) {

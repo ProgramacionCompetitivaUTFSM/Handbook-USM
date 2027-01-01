@@ -1,7 +1,7 @@
 /*
  *Description:* Computes lowest common ancestor, precomputed in $O(V log V)$, $O(1)$ per query. Rooted in 0
  *Requires:* `data-structures/range-queries/sparse-table.cpp`
- *Status:* Tested on CSES
+ *Status:* Stress-tested, tested on CSES
 */
 struct lca_rmq {
   using pll = pair<ll, ll>;

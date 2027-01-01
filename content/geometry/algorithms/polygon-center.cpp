@@ -2,7 +2,7 @@
  *Description:* Returns the centroid (center of mass) of a polygon. $O(n)$. Uses point2d.
  *Requires:* `geometry/primitives/point-2d.cpp`
  *Source:* KACTL `geometry/PolygonCenter.h` (CC0)
- *Status:* KACTL based, not self tested
+ *Status:* Stress-tested
 */
 using P = point2d<ld>;
 P polygon_center(vector<P>& v) {

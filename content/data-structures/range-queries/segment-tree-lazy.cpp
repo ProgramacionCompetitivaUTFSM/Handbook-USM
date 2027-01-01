@@ -1,6 +1,6 @@
 /*
  *Description:* Segment tree but with range updates, build $O(n)$, query and update $O(log n)$
- *Status:* Highly tested
+ *Status:* Stress-tested, highly tested
 */
 template<
   class T1, // answer value stored on nodes

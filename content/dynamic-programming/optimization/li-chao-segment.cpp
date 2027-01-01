@@ -1,7 +1,7 @@
 /*
  *Description:* Dynamically insert lines of the form y = a*x + b and query for the minimum value at any x in a fixed interval [L, R].
  *Alternative to:* `dynamic-programming/optimization/li-chao-tree.cpp`, `data-structures/range-queries/line-container.cpp` (all define `Line`)
- *Status:* Tested on CSES
+ *Status:* Stress-tested, tested on CSES
 */
 using ll = long long;
 const ll INF = 2e18;

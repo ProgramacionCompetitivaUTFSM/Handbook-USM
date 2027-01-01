@@ -1,7 +1,7 @@
 /*
  *Description:* Get the convex hull of the cloud of points, allow collinear points if is needed
  *Requires:* `geometry/primitives/point-2d.cpp`
- *Status:* Highly tested
+ *Status:* Stress-tested, highly tested
 */
 template<typename T>
 vector<point2d<T>> convex_hull(vector<point2d<T>> cloud, bool ac = 0) {

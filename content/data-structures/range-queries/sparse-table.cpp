@@ -2,7 +2,7 @@
  *Description:* Range queries, precomputed $O(n log n)$, query $O(1)$.
  - Only supports queries of idempotent functions (min, max, gcd)
  - Does not allow updates
- *Status:* Highly tested
+ *Status:* Stress-tested, highly tested
 */
 template <typename T, T m_(T, T)>
 struct sparse_table {

@@ -1,6 +1,6 @@
 /*
   *Description:* Extended euclidean algorithm
-  *Status:* Not stress-tested, but it gave AC in problems
+  *Status:* Stress-tested, gave AC in problems
 */
 struct GCD_type { ll x, y, d; };
 GCD_type ex_GCD(ll a, ll b){

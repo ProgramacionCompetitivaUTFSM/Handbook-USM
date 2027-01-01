@@ -1,7 +1,7 @@
 /*
  *Description:* Global minimum cut in undirected graph (Stoer-Wagner), adjacency matrix. $O(V^3)$.
  *Source:* KACTL `graph/GlobalMinCut.h` (CC0)
- *Status:* KACTL based, not self tested
+ *Status:* Stress-tested
 */
 pair<int, vector<int>> globalMinCut(vector<vector<int>> mat) {
   pair<int, vector<int>> best = {INT_MAX, {}};

@@ -1,7 +1,7 @@
 /*
   *Author:* Marcos Kolodny (MarcosK)
   *Description:* Returns $x$ such that $a^x = b (mod m)$ or $-1$ if inexistent
-  *Status:* Tested on josupo.jp
+  *Status:* Stress-tested, tested on Yosupo
 */
 ll discrete_log(ll a,ll b,ll m) {
   a%=m, b%=m;

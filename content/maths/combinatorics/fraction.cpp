@@ -1,6 +1,6 @@
 /*
   *Description:* Just a fraction, every operation runs on $O(log(min(p, q)))$
-  *Status:* Not tested
+  *Status:* Stress-tested
 */
 template <typename T = ll>
 struct Fraction {

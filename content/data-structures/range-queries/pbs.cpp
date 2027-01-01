@@ -3,7 +3,7 @@
  - `snapshot()` Returns the current position in the update history.
  - `rollback(chk)` Restores the data structure to the chk state.
  - `PBS(l, r, Q)` applies operation `l` and then finds, for each query, the first `i` in $(l, r]$ such that `check` holds after operations `l..i`. The answer is `r` if there is none.
- *Status:* Tested on CSES
+ *Status:* Stress-tested, tested on CSES
 */
 struct pbs_query {
   ll l, r, i;

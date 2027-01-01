@@ -1,6 +1,6 @@
 /*
  *Description:* Just traverse a graph in bfs order. Returns the distance from $x$ to every node, or $-1$ if it is not reachable
- *Status:* Tested
+ *Status:* Stress-tested
 */
 vector<int> bfs(int x, vector<vector<int>> &adj) {
   vector<int> distance(adj.size(), -1);

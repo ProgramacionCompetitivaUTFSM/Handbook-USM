@@ -1,6 +1,6 @@
 /*
  *Description:* Get the bridges to given graph, runs on $O(V + E)$
- *Status:* Tested
+ *Status:* Stress-tested
 */
 struct Bridges {
   int n, timer;

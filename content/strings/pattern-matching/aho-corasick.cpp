@@ -1,7 +1,7 @@
 /*
  *Description:* Aho-Corasick algorithm for multiple pattern matching in text
  *Source:* KACTL `strings/AhoCorasick.h` (CC0)
- *Status:* Tested
+ *Status:* Stress-tested
 */
 struct AhoCorasick {
   enum {

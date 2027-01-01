@@ -3,7 +3,7 @@
  *Complexity:* $O(E log V)$, returns $(-1, emptyset)$ if not reachable
  *Requires:* `data-structures/union-find/union-find-rollback.cpp`
  *Source:* KACTL `graph/DirectedMST.h` (CC0)
- *Status:* Tested (Fastest Speedrun)
+ *Status:* Stress-tested, tested (Fastest Speedrun)
 */
 template <class T> struct fast_chu_liu {
   struct edge {

@@ -1,7 +1,7 @@
 /*
  *Description:* Finds SCC on a graph
  *Complexity:* $O(V+E)$
- *Status:* Tested on CSES
+ *Status:* Stress-tested, tested on CSES
 */
 struct tarjan_scc {
   int n,timer;

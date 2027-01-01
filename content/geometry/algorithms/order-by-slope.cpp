@@ -1,7 +1,7 @@
 /*
  *Description:* Sort the points depending the angle
  *Requires:* `geometry/primitives/point-2d.cpp`, `maths/combinatorics/fraction.cpp`
- *Status:* Not tested
+ *Status:* Stress-tested
 */
 template <typename T>
 void order_by_slope(vector<point2d<T>> &P) {

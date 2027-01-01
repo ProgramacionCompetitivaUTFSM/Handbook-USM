@@ -2,7 +2,7 @@
  *Description:* Finds bridges, articulation points, and biconnected components
  in an undirected graph using Tarjan's algorithm.
  *Complexity:* $O(V + E)$
- *Status:* Tested on CSES, Codeforces, UVA
+ *Status:* Stress-tested, tested on CSES, Codeforces and UVA
 */
 struct tarjan_bcc {
   struct edge { int u, v, comp, bridge; };

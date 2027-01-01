@@ -2,7 +2,7 @@
  *Description:* Using points evaluated at 0,1,..n from f(n), interpolates f(x).
  Time complexity O(k), where k is the amount of points
  *Requires:* `maths/modular/binary-pow.cpp`
- *Status:* Tested on codeforces
+ *Status:* Stress-tested, tested on Codeforces
 */
 ll lagrange_point(vector<ll> & p, ll x, ll mod){
     int n = p.size();

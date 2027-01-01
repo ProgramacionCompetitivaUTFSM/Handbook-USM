@@ -1,7 +1,7 @@
 /*
  *Description:* Sort the point depending their angle
  *Requires:* `geometry/primitives/point-2d.cpp`
- *Status:* Not tested
+ *Status:* Stress-tested
 */
 template <typename T>
 int semiplane(point2d<T> p) { return p.y > 0 or (p.y == 0 and p.x > 0); }

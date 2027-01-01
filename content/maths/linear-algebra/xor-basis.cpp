@@ -5,7 +5,7 @@
     - Query if a number can be formed: O(d)
     - Get maximum xor subset: O(d)
     - Merging two bases: O(d^2)
- *Status:* Partially tested
+ *Status:* Stress-tested
 */
 
 struct xor_basis {

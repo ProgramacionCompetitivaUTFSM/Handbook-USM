@@ -1,7 +1,7 @@
 /*
  *Description:* Minimum spanning tree in $O(E log E)$. `G[i]` holds the pairs (neighbor, cost) of node $i$. Returns the cost and leaves the chosen edges in `tree`
  *Requires:* `data-structures/union-find/union-find.cpp`
- *Status:* Tested
+ *Status:* Stress-tested
 */
 struct Edge {
   int a; int b; ll w;

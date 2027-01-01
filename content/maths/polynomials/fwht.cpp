@@ -1,7 +1,7 @@
 /*
   *Description:* Computes XOR, OR and AND convolution of two arrays in $O(n log n)$.
   op = 0 -> OR, op = 1 -> AND, op = 2 -> XOR, mxn and n must be powers of two. Uses `mod` from the template.
-  *Status:* Tested on CSES
+  *Status:* Stress-tested, tested on CSES
 */
 const int mxn = (1<<20), op = 2;
 const int inv2 = (mod+1) >> 1;

@@ -1,6 +1,6 @@
 /*
  *Description:* Range queries, build $O(n)$, query and update $O(log n)$, positions [0, n - 1]
- *Status:* Highly tested
+ *Status:* Stress-tested, highly tested
 */
 template<class T, T m_(T, T)> struct segment_tree{
   int n; vector<T> ST;

@@ -1,7 +1,7 @@
 /*
   *Author:* Javier Oliva
   *Description:* Answer queries in $O( log(V) dot A dot B )$, where $A$ is the complexity of merging two chains and $B$ is the complexity of the data structure query.
-  *Status:* Partially tested
+  *Status:* Stress-tested
 */
 template <class DS, class T, T merge(T, T), int IN_EDGES>
 struct heavy_light {

@@ -6,7 +6,7 @@
     - 2013265921, 31
   requires binpow(be careful with overflow), and montgomery
  *Requires:* `maths/modular/montgomery.cpp`, `maths/modular/binary-pow-128-bits.cpp`
- *Status:* Tested on codeforces, every prime above
+ *Status:* Stress-tested with every prime above, tested on Codeforces
 */
 using ull = uint64_t;
 template<ull mod, ull gen>

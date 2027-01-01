@@ -5,7 +5,7 @@
  - `vertices`: vertex sequence of size $m+1$.
  - `edges`: edge index sequence of size $m$.
  *Complexity:* $O(V + E)$
- *Status:* Tested on https://judge.yosupo.jp/problem/eulerian_trail_undirected
+ *Status:* Stress-tested, tested on https://judge.yosupo.jp/problem/eulerian_trail_undirected
 */
 struct undirected_euler_trail {
   ll n, m = 0;
