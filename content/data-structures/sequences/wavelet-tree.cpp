@@ -33,8 +33,8 @@ struct wavelet_tree {
     root = build(v, rbuff, MAXLOG - 1, 0, v.size());
   }
   int rank(node *t, int l, int r, const T&x, int level) {
-    if (l >= r or t == nullptr) return 0;
     if (level == -1) return r-l;
+    if (l >= r or t == nullptr) return 0;
     bool f = (x >> level) & 1;
     l = t->sid.rank(f, l), r = t->sid.rank(f, r);
     return rank(t->ch[f], l, r, x, level-1);
@@ -54,7 +54,7 @@ struct wavelet_tree {
   }
   // k-th(0-indexed) largest number in v[l,r]
   T kth_largest(int l, int r, int k) {
-    return kth(l, r, r - l - k);
+    return kth_smallest(l, r, r - l - k);
   }
   int range_freq(node *t, int l, int r, T upper, int level) {
     if (t == nullptr || l >= r) return 0;
