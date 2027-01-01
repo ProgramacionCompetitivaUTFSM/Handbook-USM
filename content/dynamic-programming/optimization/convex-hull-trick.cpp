@@ -1,13 +1,13 @@
 /*
- *Description:* Given lines mantains a convex space to maximum queries, $a$ is the slope and $b$ the constant.
- *Important:* Sort slopes before use
+ *Description:* Given lines mantains a convex space to minimum queries, $a$ is the slope and $b$ the constant. For maximum queries, add $-a$ and $-b$ and negate the result.
+ *Important:* Add the lines sorted by $a$ and then by $b$, both increasing
  *Status:* Partially tested
 */
 struct convex_hull_trick {
   vector<ll> A, B;
   const ll inf = numeric_limits<ll>::max()/4;
-  double cross(ll i, ll j, ll k) {
-    return 1.0*(A[j] - A[i]) * (B[k] - B[i]) - 1.0*(A[k] - A[i]) * (B[j] - B[i]);
+  __int128 cross(ll i, ll j, ll k) {
+    return (__int128)(A[j] - A[i]) * (B[k] - B[i]) - (__int128)(A[k] - A[i]) * (B[j] - B[i]);
   }
   void add(ll a, ll b) {
     A.push_back(a), B.push_back(b);
