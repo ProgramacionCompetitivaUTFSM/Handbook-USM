@@ -42,7 +42,6 @@ struct centroid_decomp {
         vis[centroid] = 1;
         for (int to : adj[centroid]){
             if (vis[to]) continue;
-            build(to);
             // Optional
             // ----------
             // Save parent centroid (Optional)

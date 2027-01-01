@@ -23,10 +23,11 @@ struct ArticulationPoints {
     if ((p == -1) && (child > 1)) points.insert(v);
   }
   ArticulationPoints(vector < vector < int >> & adj, int root = 0) {
-    n = adj.size();
+    n = adj.size(); timer = 0;
     vis.resize(n, false);
     tin.resize(n);
     low.resize(n);
     dfs(root, -1, adj);
+    for (int v = 0; v < n; v++) if (!vis[v]) dfs(v, -1, adj);
   }
 };

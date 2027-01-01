@@ -38,7 +38,7 @@ struct min_cost_flow {
       dijk(s);    
       if (!vis[t]) return -1;
       for (int i = 0; i < g.size(); i++)
-        dist[i] += pot[i]-pot[s];
+        dist[i] = vis[i] ? dist[i]+pot[i]-pot[s] : pot[i];
       T1 mnf = min(_f,fl[t]);
       cost += dist[t]*mnf;
       int cur = t;

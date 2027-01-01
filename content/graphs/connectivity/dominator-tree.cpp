@@ -11,7 +11,7 @@ struct dominator_tree {
     void dfs(int u, int p, vector<vector<int>> & adj){
         if (vis[u]) return;
         vis[u] = 1;
-        dep[u] = dep[p]+1;
+        dep[u] = (p == -1 ? 0 : dep[p]+1);
         tin[u] = vis_ord.size();
         vis_ord.push_back(u);
         par[u] = p;
@@ -39,14 +39,13 @@ struct dominator_tree {
             }
             dsu_par[c] = par[c];
             dsu_mn[c] = sdom[c];
-            if (sdom[c] == -1) cerr << c << endl;
         }
     }
     void init_up(){
         for (int i = 0; i < n; i++){
             if (!vis[i]) continue;
             up[i][0] = par[i];
-            up_mn[i][0] = {tin[sdom[i]],i};
+            up_mn[i][0] = {i == s ? 0 : tin[sdom[i]],i};
         }
         for (int i = 1; i < l; i++) {
 			for (int j = 0; j < n; j++) {
