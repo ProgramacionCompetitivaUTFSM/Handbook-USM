@@ -4,7 +4,7 @@
  *Requires:* `geometry/algorithms/convex-hull.cpp`
 */
 template <typename T>
-vector<point2d<T>> minkowski(vector<point2d<T>> &p, vector<point2d<T>> &q) {
+vector<point2d<T>> minkowski(vector<point2d<T>> p, vector<point2d<T>> q) {
   vector<point2d<T>> v;
   if (min(p.size(), q.size()) < 3) {
     for (auto &a : p) for (auto &b : q)
