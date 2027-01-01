@@ -7,7 +7,7 @@ struct Fraction {
   T p, q;
   Fraction() {}
   Fraction(T p, T q): p(p), q(q) {
-    if (q < 0) this->p = -p, this->q = -q;
+    if (q < 0 or (q == 0 and p < 0)) this->p = -p, this->q = -q;
   }
   bool operator<(const Fraction o) const {
     return (ll)p*o.q < (ll)o.p*q;
